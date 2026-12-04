@@ -258,9 +258,9 @@
   }
 
   function updateStats() {
-    $("#stat-resources").textContent = resources.length.toLocaleString("ko-KR");
-    $("#stat-favorites").textContent = favorites.size.toLocaleString("ko-KR");
-    $("#stat-downloads").textContent = downloads.length.toLocaleString("ko-KR");
+    if ($("#stat-resources")) $("#stat-resources").textContent = resources.length.toLocaleString("ko-KR");
+    if ($("#stat-favorites")) $("#stat-favorites").textContent = favorites.size.toLocaleString("ko-KR");
+    if ($("#stat-downloads")) $("#stat-downloads").textContent = downloads.length.toLocaleString("ko-KR");
   }
 
   function renderDownloads() {
@@ -297,7 +297,7 @@
       .select("display_name").eq("user_id",currentUser.id).maybeSingle();
     const name = savedProfile?.display_name || displayName(currentUser);
     const avatar = avatarUrl(currentUser);
-    $("#welcome-name").textContent = name;
+    if ($("#welcome-name")) $("#welcome-name").textContent = name;
     $("#side-name").textContent = name;
     $("#account-name").textContent = name;
     $("#account-id").textContent = "Discord ID · " + (discordId(currentUser) || "확인할 수 없음");
