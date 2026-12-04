@@ -113,7 +113,7 @@
     selectedView = view;
     $$(".view").forEach(section => section.classList.toggle("active", section.id === "view-" + view));
     $$(".side-link[data-view]").forEach(button => button.classList.toggle("active", button.dataset.view === view));
-    const labels = {overview:"개요",resources:"자료 둘러보기",favorites:"즐겨찾기",downloads:"다운로드 기록",account:"내 계정"};
+    const labels = {overview:"홈",resources:"전체 자료",favorites:"즐겨찾기",downloads:"다운로드 기록",account:"내 계정"};
     $("#breadcrumb-current").textContent = labels[view] || "개요";
     $("#sidebar").classList.remove("open");
     window.scrollTo({top:0,behavior:"smooth"});
@@ -379,7 +379,7 @@
         if (event==="SIGNED_OUT" || !session?.user) redirectToLogin();
       });
       $$("[data-view]").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.view)));
-      $$("[data-go]").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.go)));
+      $("[data-go]").forEach(button=>button.addEventListener("click",()=>{ if(button.dataset.pickCategory){selectedCategory=button.dataset.pickCategory; $("#category-filters .filter-chip").forEach(item=>item.classList.toggle("active",item.dataset.category===selectedCategory)); } switchView(button.dataset.go); }));
       $("#resource-search")?.addEventListener("input",renderResources);
       $("#category-filters")?.addEventListener("click",event=>{
         const button=event.target.closest("[data-category]");
