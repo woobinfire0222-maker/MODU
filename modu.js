@@ -18,6 +18,16 @@
   let selectedView = "overview";
   const toast = $("#toast");
 
+  function setText(selector, value) {
+    const element = $(selector);
+    if (element) element.textContent = value;
+  }
+
+  function setValue(selector, value) {
+    const element = $(selector);
+    if (element) element.value = value;
+  }
+
   function notify(message) {
     if (!toast) return;
     toast.textContent = message;
@@ -81,7 +91,7 @@
 
   async function signIn() {
     if (!supabase) {
-      $("#login-error").textContent = "로그인 설정을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.";
+      setText("#login-error", "로그인 설정을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
       return;
     }
     const button = $("#discord-login");
@@ -103,9 +113,11 @@
       if (error) throw error;
     } catch (error) {
       console.error("MODU Discord login failed:", error);
-      $("#login-error").textContent = "로그인을 시작하지 못했어요. Supabase의 Discord 설정과 Redirect URL을 확인해 주세요.";
-      button.disabled = false;
-      button.innerHTML = "Discord로 로그인 <span>↗</span>";
+      setText("#login-error", "로그인을 시작하지 못했어요. Supabase의 Discord 설정과 Redirect URL을 확인해 주세요.");
+      if (button) {
+        button.disabled = false;
+        button.innerHTML = "Discord로 로그인 <span>↗</span>";
+      }
     }
   }
 
@@ -114,8 +126,8 @@
     $$(".view").forEach(section => section.classList.toggle("active", section.id === "view-" + view));
     $$(".side-link[data-view]").forEach(button => button.classList.toggle("active", button.dataset.view === view));
     const labels = {overview:"홈",resources:"전체 자료",favorites:"즐겨찾기",downloads:"다운로드 기록",account:"내 계정"};
-    $("#breadcrumb-current").textContent = labels[view] || "개요";
-    $("#sidebar").classList.remove("open");
+    setText("#breadcrumb-current", labels[view] || "개요");
+    $("#sidebar")?.classList.remove("open");
     window.scrollTo({top:0,behavior:"smooth"});
     if (view === "resources") renderResources();
     if (view === "favorites") renderFavorites();
@@ -265,6 +277,7 @@
 
   function renderDownloads() {
     const target = $("#download-history");
+    if (!target) return;
     target.replaceChildren();
     if (!downloads.length) {
       const empty = document.createElement("div");
@@ -297,11 +310,11 @@
       .select("display_name").eq("user_id",currentUser.id).maybeSingle();
     const name = savedProfile?.display_name || displayName(currentUser);
     const avatar = avatarUrl(currentUser);
-    if ($("#welcome-name")) $("#welcome-name").textContent = name;
-    $("#side-name").textContent = name;
-    $("#account-name").textContent = name;
-    $("#account-id").textContent = "Discord ID · " + (discordId(currentUser) || "확인할 수 없음");
-    $("#display-name").value = name;
+    setText("#welcome-name", name);
+    setText("#side-name", name);
+    setText("#account-name", name);
+    setText("#account-id", "Discord ID · " + (discordId(currentUser) || "확인할 수 없음"));
+    setValue("#display-name", name);
     setImage($("#side-avatar"),$("#side-avatar-fallback"),avatar,name);
     setImage($("#top-avatar"),$("#top-avatar-fallback"),avatar,name);
     setImage($("#account-avatar"),$("#account-avatar-fallback"),avatar,name);
@@ -344,9 +357,9 @@
       updated_at:new Date().toISOString()
     },{onConflict:"user_id"});
     if (error) { console.error(error); return notify("프로필을 저장하지 못했어요."); }
-    $("#side-name").textContent=value;
-    $("#welcome-name").textContent=value;
-    $("#account-name").textContent=value;
+    setText("#side-name", value);
+    setText("#welcome-name", value);
+    setText("#account-name", value);
     notify("표시 이름을 저장했어요.");
   }
 
@@ -359,7 +372,7 @@
 
   async function init() {
     if (!supabase) {
-      if (page === "login") $("#login-error").textContent = "Supabase 설정이 없습니다.";
+      if (page === "login") setText("#login-error", "Supabase 설정이 없습니다.");
       else redirectToLogin();
       return;
     }
@@ -373,7 +386,7 @@
       try { await loadDashboard(); }
       catch(error) {
         console.error("MODU dashboard load failed:",error);
-        const detail = error?.message || error?.details || error?.hint || "알 수 없는 오류";
+        const detail = error?.stack || error?.message || error?.details || error?.hint || "알 수 없는 오류";
         notify("대시보드 오류: " + String(detail).slice(0,180));
         const target = $("#recent-resources");
         if (target) {
