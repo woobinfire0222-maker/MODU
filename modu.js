@@ -404,13 +404,13 @@
         if (event==="SIGNED_OUT" || !session?.user) redirectToLogin();
       });
       $$("[data-view]").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.view)));
-      $("[data-go]").forEach(button=>button.addEventListener("click",()=>{ if(button.dataset.pickCategory){selectedCategory=button.dataset.pickCategory; $("#category-filters .filter-chip").forEach(item=>item.classList.toggle("active",item.dataset.category===selectedCategory)); } switchView(button.dataset.go); }));
+      $$("[data-go]").forEach(button=>button.addEventListener("click",()=>{ if(button.dataset.pickCategory){selectedCategory=button.dataset.pickCategory; $$("#category-filters .filter-chip").forEach(item=>item.classList.toggle("active",item.dataset.category===selectedCategory)); } switchView(button.dataset.go); }));
       $("#resource-search")?.addEventListener("input",renderResources);
       $("#category-filters")?.addEventListener("click",event=>{
         const button=event.target.closest("[data-category]");
         if (!button) return;
         selectedCategory=button.dataset.category;
-        $$("#category-filters .filter-chip").forEach(item=>item.classList.toggle("active",item===button));
+        $$$("#category-filters .filter-chip").forEach(item=>item.classList.toggle("active",item===button));
         renderResources();
       });
       $("#profile-form")?.addEventListener("submit",saveProfile);
