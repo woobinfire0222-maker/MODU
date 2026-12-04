@@ -373,7 +373,19 @@
       try { await loadDashboard(); }
       catch(error) {
         console.error("MODU dashboard load failed:",error);
-        notify("대시보드를 불러오지 못했어요. 잠시 후 새로고침해 주세요.");
+        const detail = error?.message || error?.details || error?.hint || "알 수 없는 오류";
+        notify("대시보드 오류: " + String(detail).slice(0,180));
+        const target = $("#recent-resources");
+        if (target) {
+          const box = document.createElement("div");
+          box.className = "empty-state";
+          const strong = document.createElement("strong");
+          strong.textContent = "자료를 불러오지 못했어요.";
+          const span = document.createElement("span");
+          span.textContent = String(detail).slice(0,240);
+          box.append(strong,span);
+          target.replaceChildren(box);
+        }
       }
       supabase.auth.onAuthStateChange((event,session)=>{
         if (event==="SIGNED_OUT" || !session?.user) redirectToLogin();
