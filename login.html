@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#7655D9">
+  <title>로그인 · MODU</title>
+  <link rel="stylesheet" href="./modu.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+</head>
+<body data-page="login">
+  <main class="login-page">
+    <a class="login-brand" href="./index.html" aria-label="MODU 메인으로 이동">MO<span>DU</span></a>
+    <section class="login-card">
+      <div class="login-symbol">M.</div>
+      <div class="kicker">WELCOME TO MODU</div>
+      <h1>다시 만나서 반가워요.</h1>
+      <p>Discord 계정으로 로그인하고 MODU의 Roblox 개발 자료를 이용해 보세요.</p>
+      <button id="discord-login" class="btn btn-primary login-discord" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3A18.4 18.4 0 0 0 15.2 4l-.6 1.2a16.8 16.8 0 0 0-5.2 0L8.8 4a18.4 18.4 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.7a18.5 18.5 0 0 0 5.5 2.8l1.2-1.9-1.9-.9.5-.4c3.7 1.7 7.7 1.7 11.3 0l.5.4-1.9.9 1.2 1.9a18.5 18.5 0 0 0 5.5-2.8c.5-4.8-.8-8.9-3.3-12.4ZM8.6 15.2c-1.1 0-2-.9-2-2.1s.9-2.1 2-2.1 2 .9 2 2.1-.9 2.1-2 2.1Zm6.8 0c-1.1 0-2-.9-2-2.1s.9-2.1 2-2.1 2 .9 2 2.1-.9 2.1-2 2.1Z"/></svg>
+        Discord로 로그인 <span>↗</span>
+      </button>
+      <div class="login-divider"></div>
+      <div class="login-note">
+        <span class="note-check">✓</span>
+        <div><strong>안전한 계정 연결</strong><small>Discord 인증을 통해 로그인합니다. MODU는 Discord 비밀번호를 직접 수집하지 않습니다.</small></div>
+      </div>
+      <a class="login-back" href="./index.html">← 메인 페이지로 돌아가기</a>
+      <p id="login-error" class="login-error" role="status"></p>
+    </section>
+    <footer class="login-footer">© 2026 MODU · Roblox Creator Resource Platform</footer>
+  </main>
+  <script src="./modu.js"></script>
+</body>
+</html>
