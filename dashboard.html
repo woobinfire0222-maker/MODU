@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#7655D9">
+  <title>대시보드 · MODU</title>
+  <link rel="stylesheet" href="./modu.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+</head>
+<body data-page="dashboard">
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="side-brand" href="./index.html"><span class="brand-mark">M.</span><span>MODU</span></a>
+      <div class="nav-group">
+        <div class="nav-label">WORKSPACE</div>
+        <button class="side-link active" data-view="overview"><span class="side-icon">⌂</span>개요</button>
+        <button class="side-link" data-view="resources"><span class="side-icon">▦</span>자료 둘러보기</button>
+        <button class="side-link" data-view="favorites"><span class="side-icon">☆</span>즐겨찾기</button>
+        <button class="side-link" data-view="downloads"><span class="side-icon">↓</span>다운로드 기록</button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="profile-mini">
+          <img id="side-avatar" class="avatar" alt="" hidden>
+          <div id="side-avatar-fallback" class="avatar avatar-fallback">M</div>
+          <div class="profile-mini-text"><strong id="side-name">불러오는 중</strong><small>Discord 계정</small></div>
+        </div>
+        <button class="side-link logout-link" id="logout-button"><span class="side-icon">↪</span>로그아웃</button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobile-menu" aria-label="메뉴 열기">☰</button>
+          <div><div class="breadcrumb">MODU / <strong id="breadcrumb-current">개요</strong></div></div>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-status"><i></i> MODU 서비스 운영 중</span>
+          <button class="top-avatar-button" id="top-profile-button" title="내 계정"><img id="top-avatar" alt="" hidden><span id="top-avatar-fallback">M</span></button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="page-heading">
+          <div><div class="eyebrow">YOUR MODU SPACE</div><h1><span id="welcome-name">반가워요</span>, MODU입니다.</h1><p>필요한 Roblox 개발 자료를 이곳에서 찾아보세요.</p></div>
+          <button class="btn btn-primary" data-go="resources">자료 둘러보기 <span>↗</span></button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>공개 자료</span><span class="stat-icon">▦</span></div><strong id="stat-resources">—</strong><small>MODU에서 제공 중</small></article>
+          <article class="stat-card"><div class="stat-top"><span>즐겨찾기</span><span class="stat-icon">☆</span></div><strong id="stat-favorites">—</strong><small>내가 저장한 자료</small></article>
+          <article class="stat-card"><div class="stat-top"><span>다운로드</span><span class="stat-icon">↓</span></div><strong id="stat-downloads">—</strong><small>내 다운로드 기록</small></article>
+        </div>
+        <div class="content-card">
+          <div class="card-heading"><div><div class="eyebrow">RECENT RESOURCES</div><h2>최근 등록된 자료</h2></div><button class="text-button" data-go="resources">전체 보기 ↗</button></div>
+          <div id="recent-resources" class="resource-grid compact-grid"><div class="empty-state">자료를 불러오는 중…</div></div>
+        </div>
+        <div class="info-banner"><div class="info-symbol">M.</div><div><strong>자료 배포는 MODU에서 직접 진행합니다.</strong><p>외부 배포처를 거치지 않고 MODU에서 자료를 확인하고 다운로드할 수 있도록 구성하고 있어요.</p></div></div>
+      </section>
+
+      <section class="view" id="view-resources">
+        <div class="page-heading"><div><div class="eyebrow">MODU LIBRARY</div><h1>자료 둘러보기</h1><p>Roblox 제작에 필요한 자료를 찾아보세요.</p></div></div>
+        <div class="resource-toolbar">
+          <label class="search-box"><span>⌕</span><input id="resource-search" type="search" placeholder="자료 이름이나 설명 검색"></label>
+          <div class="filter-row" id="category-filters">
+            <button class="filter-chip active" data-category="all">전체</button>
+            <button class="filter-chip" data-category="system">시스템</button>
+            <button class="filter-chip" data-category="model">모델</button>
+            <button class="filter-chip" data-category="script">스크립트</button>
+            <button class="filter-chip" data-category="other">기타</button>
+          </div>
+        </div>
+        <div id="all-resources" class="resource-grid"><div class="empty-state">자료를 불러오는 중…</div></div>
+      </section>
+
+      <section class="view" id="view-favorites">
+        <div class="page-heading"><div><div class="eyebrow">SAVED BY YOU</div><h1>즐겨찾기</h1><p>나중에 다시 보고 싶은 자료를 모아둘 수 있어요.</p></div></div>
+        <div id="favorite-resources" class="resource-grid"><div class="empty-state">즐겨찾기를 불러오는 중…</div></div>
+      </section>
+
+      <section class="view" id="view-downloads">
+        <div class="page-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h1>다운로드 기록</h1><p>MODU에서 다운로드한 자료를 확인할 수 있어요.</p></div></div>
+        <div class="content-card"><div id="download-history" class="history-list"><div class="empty-state">기록을 불러오는 중…</div></div></div>
+      </section>
+
+      <section class="view" id="view-account">
+        <div class="page-heading"><div><div class="eyebrow">ACCOUNT SETTINGS</div><h1>내 계정</h1><p>MODU에 연결된 Discord 계정 정보입니다.</p></div></div>
+        <div class="account-card">
+          <div class="account-avatar-wrap"><img id="account-avatar" class="account-avatar" alt="" hidden><div id="account-avatar-fallback" class="account-avatar fallback">M</div></div>
+          <div class="account-info"><span class="eyebrow">DISCORD ACCOUNT</span><h2 id="account-name">불러오는 중</h2><p id="account-id">Discord 계정 연결됨</p></div>
+        </div>
+        <div class="content-card account-settings">
+          <h2>프로필 표시 이름</h2><p>MODU 화면에 표시되는 이름입니다. Discord 계정 자체의 이름은 변경되지 않습니다.</p>
+          <form id="profile-form"><label class="form-label" for="display-name">표시 이름</label><input id="display-name" maxlength="40" required><button class="btn btn-primary" type="submit">변경 사항 저장</button></form>
+        </div>
+      </section>
+      <footer class="app-footer">© 2026 MODU. All rights reserved. <span>Roblox Creator Resource Platform</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./modu.js"></script>
+</body>
+</html>
