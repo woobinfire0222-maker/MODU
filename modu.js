@@ -88,12 +88,16 @@
     button.disabled = true;
     button.innerHTML = "Discord 연결 중…";
     try {
-      const redirect = location.origin + basePath() + (config.redirectPath || "dashboard.html");
+      const callback = new URL(config.redirectPath || "dashboard.html", location.href);
+      if (callback.origin !== location.origin) {
+        throw new Error("MODU OAuth callback must stay on the current MODU domain.");
+      }
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "discord",
         options: {
-          redirectTo: redirect,
-          scopes: "identify email guilds"
+          redirectTo: callback.href,
+          scopes: "identify email guilds",
+          skipBrowserRedirect: false
         }
       });
       if (error) throw error;
