@@ -289,7 +289,9 @@
     const {data:{session},error:sessionError} = await supabase.auth.getSession();
     if (sessionError || !session?.user) return redirectToLogin();
     currentUser = session.user;
-    const name = displayName(currentUser);
+    const {data: savedProfile} = await supabase.from("modu_profiles")
+      .select("display_name").eq("user_id",currentUser.id).maybeSingle();
+    const name = savedProfile?.display_name || displayName(currentUser);
     const avatar = avatarUrl(currentUser);
     $("#welcome-name").textContent = name;
     $("#side-name").textContent = name;
