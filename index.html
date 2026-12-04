@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7655D9">
+  <meta name="description" content="일상에 필요한 새로운 경험을 만드는 브랜드, MODU.">
+  <title>MODU — 필요한 모든 순간을 더 간단하게</title>
+  <style>
+    :root{--violet:#7655D9;--violet-dark:#6240c5;--navy:#172554;--ink:#17152a;--muted:#77758a;--bg:#f4f6fa;--line:#e9e8f0;--white:#fff;--lav:#eee9ff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Pretendard,"Apple SD Gothic Neo",Arial,sans-serif;letter-spacing:-.035em}
+    a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    header{height:82px;display:flex;align-items:center;position:sticky;top:0;z-index:20;background:rgba(244,246,250,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(23,21,42,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between}.brand{font-size:25px;font-weight:900;letter-spacing:-.075em;color:var(--violet)}.brand span{color:var(--navy)}
+    .links{display:flex;align-items:center;gap:34px;font-size:14px;font-weight:650;color:#626075}.links a:hover{color:var(--violet)}
+    .nav-cta{background:var(--ink);color:white;padding:12px 19px;border-radius:999px;font-size:13px;font-weight:750;transition:.2s}.nav-cta:hover{background:var(--violet);transform:translateY(-2px)}
+    .hero{padding:105px 0 88px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(118,85,217,.17),rgba(118,85,217,0) 68%);right:-170px;top:-120px;pointer-events:none}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--violet);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:2px;background:var(--violet)}
+    h1{font-size:clamp(48px,7vw,88px);line-height:1.08;letter-spacing:-.075em;margin:25px 0 22px;font-weight:850;max-width:780px}.accent{color:var(--violet)}.hero p{font-size:18px;line-height:1.8;color:var(--muted);max-width:530px;margin:0}
+    .hero-actions{display:flex;gap:12px;margin-top:35px;align-items:center}.primary,.secondary{padding:16px 23px;border-radius:13px;font-size:14px;font-weight:750;display:inline-flex;align-items:center;gap:12px;transition:.2s}.primary{background:var(--violet);color:white;box-shadow:0 10px 24px rgba(118,85,217,.22)}.primary:hover{background:var(--violet-dark);transform:translateY(-3px)}.secondary{background:white;border:1px solid var(--line)}.secondary:hover{border-color:var(--violet);color:var(--violet)}
+    .hero-note{margin-top:72px;display:flex;align-items:center;gap:15px;color:#9693a5;font-size:12px}.hero-note b{color:var(--navy);font-size:13px}
+    .orbit{position:absolute;right:8%;top:150px;width:300px;height:300px;border:1px solid rgba(118,85,217,.17);border-radius:50%;display:grid;place-items:center;transform:rotate(-18deg)}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(118,85,217,.13);border-radius:50%}.orbit:before{inset:30px}.orbit:after{inset:65px}
+    .orbit-core{width:112px;height:112px;border-radius:32px;background:linear-gradient(145deg,#8e72e8,#6546c8);box-shadow:0 24px 60px rgba(91,62,184,.28);display:grid;place-items:center;color:white;font-size:34px;font-weight:900;letter-spacing:-.1em;transform:rotate(18deg)}
+    .dot{position:absolute;width:13px;height:13px;border-radius:50%;background:#b8a6f2;box-shadow:0 0 0 8px rgba(118,85,217,.08)}.dot.one{top:35px;right:55px}.dot.two{bottom:40px;left:25px;width:9px;height:9px;background:#172554}
+    .section{padding:100px 0}.section.white{background:white}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}.kicker{font-size:12px;font-weight:800;color:var(--violet);letter-spacing:.12em}.section h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.065em;line-height:1.2;margin:13px 0 0}.section-head p{max-width:350px;color:var(--muted);line-height:1.75;margin:0;font-size:14px}
+    .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.principle{padding:30px;border:1px solid var(--line);border-radius:22px;background:white;min-height:210px;transition:.25s}.principle:hover{transform:translateY(-5px);border-color:#d6ccf7;box-shadow:0 18px 40px rgba(31,23,65,.06)}.num{font-size:12px;color:var(--violet);font-weight:850}.principle h3{font-size:22px;margin:32px 0 10px;letter-spacing:-.05em}.principle p{font-size:14px;line-height:1.7;color:var(--muted);margin:0}
+    .services{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.service-main{background:var(--navy);color:white;border-radius:26px;padding:38px;min-height:350px;position:relative;overflow:hidden}.service-main:after{content:"M";position:absolute;right:25px;bottom:-100px;font-size:330px;line-height:1;font-weight:900;color:rgba(255,255,255,.055);letter-spacing:-.12em}.service-main .tag,.service-small .tag{font-size:11px;font-weight:800;letter-spacing:.1em;color:#b7a8f2}.service-main h3{font-size:34px;letter-spacing:-.06em;margin:22px 0 12px;position:relative;z-index:1}.service-main p{font-size:14px;line-height:1.8;color:#c4c9dc;max-width:360px;position:relative;z-index:1}.service-main a{display:inline-flex;margin-top:30px;font-size:13px;font-weight:750;gap:12px;position:relative;z-index:1}
+    .service-side{display:grid;gap:18px}.service-small{border-radius:26px;background:var(--lav);padding:28px;min-height:166px;position:relative;overflow:hidden}.service-small:nth-child(2){background:#f0f1f7}.service-small h3{font-size:22px;margin:16px 0 7px;letter-spacing:-.05em}.service-small p{font-size:13px;color:var(--muted);margin:0;line-height:1.65}.service-small .symbol{position:absolute;right:25px;top:26px;font-size:32px;color:rgba(118,85,217,.35);font-weight:900}
+    .statement{background:var(--violet);color:white;border-radius:28px;padding:65px;position:relative;overflow:hidden}.statement:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(255,255,255,.2);border-radius:50%;right:-80px;top:-140px;box-shadow:0 0 0 35px rgba(255,255,255,.04),0 0 0 75px rgba(255,255,255,.035)}.statement .kicker{color:#d9ceff}.statement h2{font-size:clamp(34px,5vw,58px);max-width:680px;line-height:1.18;margin:18px 0 25px}.statement a{display:inline-flex;padding:14px 20px;border-radius:12px;background:white;color:var(--violet);font-weight:800;font-size:13px;position:relative;z-index:1}
+    footer{padding:36px 0 45px}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-brand{font-size:22px;font-weight:900;color:var(--violet);letter-spacing:-.08em}.footer-copy{font-size:12px;color:#9693a5;line-height:1.7;text-align:right}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:800px){.orbit{opacity:.35;right:-120px;top:220px;transform:scale(.75) rotate(-18deg)}.hero{padding:85px 0 70px}.hero p{font-size:16px}.section{padding:75px 0}.section-head{display:block}.section-head p{margin-top:18px}.principles{grid-template-columns:1fr}.principle{min-height:170px}.principle h3{margin-top:22px}.services{grid-template-columns:1fr}.service-main{min-height:310px}.statement{padding:40px 28px}}
+    @media(max-width:560px){.wrap{width:min(100% - 36px,1160px)}header{height:70px}.links{gap:15px}.links a:not(.nav-cta){display:none}.nav-cta{padding:10px 15px}.brand{font-size:23px}.hero{padding:76px 0 58px}h1{font-size:51px}.hero-actions{align-items:stretch;flex-direction:column;max-width:230px}.hero-note{margin-top:55px}.orbit{right:-180px;top:235px}.service-main{padding:28px}.service-main h3{font-size:29px}.footer-row{align-items:flex-start;flex-direction:column}.footer-copy{text-align:left}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="MODU 홈">MO<span>DU</span></a>
+      <nav class="links" aria-label="주요 메뉴">
+        <a href="#about">MODU 소개</a><a href="#services">서비스</a><a href="#contact" class="nav-cta">함께하기 <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">A LITTLE MORE, EVERYDAY</div>
+        <h1>일상을 바꾸는<br><span class="accent">작은 가능성</span>을 모으다.</h1>
+        <p>필요한 순간에 자연스럽게 스며드는 경험.<br>MODU는 더 나은 일상을 위한 새로운 방법을 만듭니다.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#services">MODU 알아보기 <span>↗</span></a>
+          <a class="secondary" href="#about">브랜드 이야기 <span>↓</span></a>
+        </div>
+        <div class="hero-note"><b>MAKE IT SIMPLE.</b><span>복잡한 것은 덜고, 필요한 가치는 더하고.</span></div>
+      </div>
+      <div class="orbit" aria-hidden="true"><div class="orbit-core">M.</div><i class="dot one"></i><i class="dot two"></i></div>
+    </section>
+    <section class="section white" id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">WHAT WE BELIEVE</div><h2>모두를 위한 경험은<br>다르게 만들어야 하니까.</h2></div>
+          <p>MODU는 거창한 말보다 실제로 쓰이는 경험을 중요하게 생각합니다. 작더라도 분명한 변화를 만드는 것, 그게 우리가 시작하는 방식입니다.</p>
+        </div>
+        <div class="principles">
+          <article class="principle reveal"><div class="num">01 / SIMPLE</div><h3>쉽고 분명하게</h3><p>누구나 망설임 없이 사용할 수 있도록 불필요한 과정은 줄입니다.</p></article>
+          <article class="principle reveal"><div class="num">02 / USEFUL</div><h3>쓸모 있는 변화</h3><p>보여주기 위한 기능보다 일상에서 실제로 도움이 되는 가치를 만듭니다.</p></article>
+          <article class="principle reveal"><div class="num">03 / OPEN</div><h3>가능성을 열어두기</h3><p>한 가지 분야에 머무르지 않고 새로운 아이디어와 기회를 탐색합니다.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">EXPLORE MODU</div><h2>아이디어를 경험으로.</h2></div>
+          <p>MODU가 만들어갈 서비스와 프로젝트를 소개합니다. 새로운 소식은 이곳에서 확인할 수 있습니다.</p>
+        </div>
+        <div class="services">
+          <article class="service-main reveal">
+            <div class="tag">MODU / OUR PROJECT</div>
+            <h3>새로운 경험을<br>준비하고 있습니다.</h3>
+            <p>사람들의 일상에 자연스럽게 자리 잡을 수 있는 서비스를 고민하고 있습니다. MODU의 첫 번째 프로젝트를 기대해 주세요.</p>
+            <a href="#contact">프로젝트 소식 보기 <span>↗</span></a>
+          </article>
+          <div class="service-side">
+            <article class="service-small reveal"><div class="tag">01 — IDEAS</div><div class="symbol">✳</div><h3>새로운 아이디어</h3><p>익숙한 일상을 다른 관점으로 바라봅니다.</p></article>
+            <article class="service-small reveal"><div class="tag">02 — UPDATES</div><div class="symbol">↗</div><h3>업데이트와 소식</h3><p>MODU의 새로운 소식과 진행 상황을 전합니다.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section white" id="contact">
+      <div class="wrap">
+        <div class="statement reveal">
+          <div class="kicker">LET'S MAKE SOMETHING</div>
+          <h2>더 나은 일상을 만드는 일,<br>MODU와 함께 시작해요.</h2>
+          <a href="mailto:hello@modu.example">MODU에 문의하기 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <div><div class="footer-brand">MODU</div><div class="footer-copy">© 2026 MODU. All rights reserved.</div></div>
+      <div class="footer-copy">일상을 바꾸는 작은 가능성을 모으다.<br>Made with a little more, everyday.</div>
+    </div>
+  </footer>
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: .12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
