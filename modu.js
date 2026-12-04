@@ -410,7 +410,7 @@
         const button=event.target.closest("[data-category]");
         if (!button) return;
         selectedCategory=button.dataset.category;
-        $("#category-filters .filter-chip").forEach(item=>item.classList.toggle("active",item===button));
+        $$("#category-filters .filter-chip").forEach(item=>item.classList.toggle("active",item===button));
         renderResources();
       });
       $("#profile-form")?.addEventListener("submit",saveProfile);
