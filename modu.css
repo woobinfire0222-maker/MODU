@@ -237,3 +237,71 @@ body.modal-open{overflow:hidden}
 .logout-button:hover:not(:disabled){border-color:#e2d9fb;background:#f7f4ff;color:var(--accent);box-shadow:0 4px 12px #7655d912}
 .logout-button:active:not(:disabled){transform:scale(.97)}
 @media(max-width:760px){.logout-button{display:none}}
+
+
+/* MODU Discord sign-in */
+.login-discord{
+  position:relative;
+  isolation:isolate;
+  min-height:62px;
+  padding:0 19px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:14px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:17px;
+  background:linear-gradient(112deg,#8062e8 0%,#7050d5 52%,#6042c3 100%);
+  box-shadow:0 10px 24px rgba(105,75,205,.2),inset 0 1px 0 rgba(255,255,255,.2);
+  font-size:13px;
+  font-weight:850;
+  letter-spacing:-.025em;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.login-discord::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:170px;
+  height:170px;
+  right:-48px;
+  top:-105px;
+  border-radius:50%;
+  background:rgba(255,255,255,.12);
+  transition:transform .35s ease;
+}
+.login-discord:hover:not(:disabled){
+  transform:translateY(-2px);
+  filter:saturate(1.08);
+  box-shadow:0 15px 30px rgba(105,75,205,.28),inset 0 1px 0 rgba(255,255,255,.25);
+}
+.login-discord:hover:not(:disabled)::before{transform:translate(-18px,22px) scale(1.15)}
+.login-discord:active:not(:disabled){transform:translateY(0) scale(.985)}
+.login-discord svg{
+  width:34px;
+  height:34px;
+  padding:8px;
+  flex:0 0 34px;
+  border-radius:11px;
+  background:rgba(255,255,255,.16);
+  color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+}
+.login-discord span{
+  margin-left:auto;
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:9px;
+  background:rgba(255,255,255,.1);
+  font-size:14px;
+  transition:transform .2s ease,background .2s ease;
+}
+.login-discord:hover:not(:disabled) span{transform:translate(2px,-2px);background:rgba(255,255,255,.18)}
+@media(max-width:420px){
+  .login-card{padding:32px 23px 27px}
+  .login-discord{min-height:58px}
+}
