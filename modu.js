@@ -305,6 +305,17 @@
       return false;
     }
     currentUser = session.user;
+    if (discordId(currentUser) === "1318120987480424498") {
+      const navLinks = $("#sidebar .nav-links");
+      if (navLinks && !navLinks.querySelector('[data-owner-admin-link]')) {
+        const adminLink = document.createElement("a");
+        adminLink.className = "nav-link";
+        adminLink.href = "https://tendsite.shop/admin.html#modu";
+        adminLink.textContent = "관리자";
+        adminLink.dataset.ownerAdminLink = "true";
+        navLinks.append(adminLink);
+      }
+    }
     const {data:savedProfile,error:profileReadError} = await supabase.from("modu_profiles")
       .select("display_name").eq("user_id",currentUser.id).maybeSingle();
     if (profileReadError) console.warn("MODU profile read:",profileReadError);
