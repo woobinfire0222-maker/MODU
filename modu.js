@@ -138,7 +138,7 @@
     return ({system:"시스템",model:"모델",script:"스크립트",other:"기타"})[category] || "자료";
   }
 
-  function resourceCard(resource) {
+  function resourceCard(resource, popular = false, index = 0) {
     const saved = favorites.has(resource.id);
     const card = document.createElement("article");
     card.className = "resource-card";
@@ -165,10 +165,15 @@
     category.className = "resource-category";
     category.textContent = categoryName(resource.category);
     const version = document.createElement("span");
-    version.textContent = "v" + (resource.version || "1.0.0");
+    version.className = "resource-free-label";
+    version.textContent = "무료 배포";
     meta.append(category, version);
+    const brand = document.createElement("div");
+    brand.className = "resource-brand";
+    brand.textContent = "MODU";
     const title = document.createElement("h3");
-    title.textContent = resource.title;
+    const resourceCode = String(resource.slug || resource.id || "").replace(/[^a-z0-9]/gi,"").slice(0,6).toUpperCase();
+    title.textContent = (resourceCode ? "[" + resourceCode + "] " : "") + resource.title;
     const summary = document.createElement("p");
     summary.textContent = resource.summary || resource.description || "MODU에서 제공하는 무료 Roblox 개발 자료입니다.";
     const actions = document.createElement("div");
@@ -184,12 +189,16 @@
     download.textContent = "다운로드 ↓";
     download.addEventListener("click", () => downloadResource(resource, download));
     actions.append(favorite, download);
-    body.append(meta,title,summary,actions);
+    const badge = document.createElement("span");
+    badge.className = "product-status-badge" + (popular ? " hot" : " new");
+    badge.textContent = popular ? (index === 0 ? "HOT" : index < 3 ? "BEST" : "POPULAR") : "NEW";
+    thumb.append(badge);
+    body.append(brand,meta,title,summary,actions);
     card.append(thumb,body);
     return card;
   }
 
-  function renderResourceList(target, items, emptyTitle, emptyText) {
+  function renderResourceList(target, items, emptyTitle, emptyText, popular = false) {
     if (!target) return;
     target.replaceChildren();
     if (!items.length) {
@@ -203,7 +212,7 @@
       target.append(empty);
       return;
     }
-    items.forEach(resource => target.append(resourceCard(resource)));
+    items.forEach((resource,index) => target.append(resourceCard(resource, popular, index)));
   }
 
   function filteredResources() {
@@ -224,7 +233,9 @@
   }
 
   function renderRecent() {
-    renderResourceList($("#recent-resources"), resources.slice(0,3), "아직 등록된 자료가 없어요.", "자료가 등록되면 이곳에 표시됩니다.");
+    renderResourceList($("#recent-resources"), resources.slice(0,6), "아직 등록된 자료가 없어요.", "자료가 등록되면 이곳에 표시됩니다.");
+    const popular = [...resources].sort((a,b)=>(Number(b.downloads_count)||0)-(Number(a.downloads_count)||0)).slice(0,6);
+    renderResourceList($("#popular-resources"), popular, "아직 인기 자료가 없어요.", "다운로드가 쌓이면 인기 자료를 이곳에서 확인할 수 있어요.", true);
   }
 
   async function toggleFavorite(resource, button) {
@@ -459,8 +470,8 @@
         if (event==="SIGNED_OUT" || !session?.user) redirectToLogin();
       });
       $$("[data-view]").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.view)));
-      $$("[data-go]").forEach(button=>button.addEventListener("click",()=>{ if(button.dataset.pickCategory){selectedCategory=button.dataset.pickCategory; $$("#category-filters .filter-chip").forEach(item=>item.classList.toggle("active",item.dataset.category===selectedCategory)); } switchView(button.dataset.go); }));
-      $("#resource-search")?.addEventListener("input",renderResources);
+      $$("[data-go]").forEach(button=>button.addEventListener("click",()=>{ if(button.dataset.pickCategory){selectedCategory=button.dataset.pickCategory; $("#category-filters .filter-chip").forEach(item=>item.classList.toggle("active",item.dataset.category===selectedCategory)); } switchView(button.dataset.go); }));
+      $("#resource-search")?.addEventListener("input",()=>{ switchView("resources"); renderResources(); });
       $("#category-filters")?.addEventListener("click",event=>{
         const button=event.target.closest("[data-category]");
         if (!button) return;
@@ -475,7 +486,7 @@
       $("#logout-modal")?.addEventListener("click",event=>{ if(event.target.id==="logout-modal") closeLogoutConfirm(); });
       document.addEventListener("keydown",event=>{ if(event.key==="Escape" && !$("#logout-modal")?.hidden) closeLogoutConfirm(); });
       $("#top-profile-button")?.addEventListener("click",()=>switchView("account"));
-      $("#mobile-menu")?.addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+      $("#mobile-menu")?.addEventListener("click",()=>{ const nav=$("#sidebar"); const opened=nav.classList.toggle("open"); $("#mobile-menu")?.setAttribute("aria-expanded",String(opened)); });
     }
   }
 
