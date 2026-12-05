@@ -474,7 +474,7 @@ function renderResourceList(target,items,title,text,popular=false) {
   }
   function bindDashboardEvents() {
     bindDetailEvents();
-    $("[data-view]").forEach(button => button.addEventListener("click",() => switchView(button.dataset.view)));
+    $$("[data-view]").forEach(button => button.addEventListener("click",() => switchView(button.dataset.view)));
     $$("[data-go]").forEach(button => button.addEventListener("click",() => {
       if (button.dataset.pickCategory) {
         selectedCategory = button.dataset.pickCategory;
