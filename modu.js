@@ -291,6 +291,7 @@ function renderResourceList(target,items,title,text,popular=false) {
     } catch (error) {
       console.error("MODU download failed:",error);
       notify("다운로드를 시작하지 못했어요. 잠시 후 다시 시도해 주세요.");
+    } finally {
       button.disabled = false;
       button.textContent = originalText;
     }
