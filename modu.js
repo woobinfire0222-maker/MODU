@@ -153,7 +153,7 @@
             image.src = data.signedUrl;
             image.alt = resource.title + " 미리보기";
             image.onerror = () => image.remove();
-            thumb.replaceChildren(image);
+            thumb.replaceChildren(image);\n            thumb.append(badge);
           }
         });
     }
@@ -234,7 +234,7 @@
 
   function renderRecent() {
     renderResourceList($("#recent-resources"), resources.slice(0,6), "아직 등록된 자료가 없어요.", "자료가 등록되면 이곳에 표시됩니다.");
-    const popular = [...resources].sort((a,b)=>(Number(b.downloads_count)||0)-(Number(a.downloads_count)||0)).slice(0,6);
+    const popular = [...resources].filter(item => Number(item.downloads_count) > 0).sort((a,b)=>(Number(b.downloads_count)||0)-(Number(a.downloads_count)||0)).slice(0,6);
     renderResourceList($("#popular-resources"), popular, "아직 인기 자료가 없어요.", "다운로드가 쌓이면 인기 자료를 이곳에서 확인할 수 있어요.", true);
   }
 
