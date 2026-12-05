@@ -3,116 +3,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#7655D9">
-  <title>MODU 마켓</title>
-  <link rel="stylesheet" href="./modu.css?v=20261205-modu-original-v3">
+  <meta name="theme-color" content="#f8f7fb">
+  <meta name="description" content="Roblox 제작자를 위한 무료 개발 자료 라이브러리 MODU">
+  <title>MODU — 자료 라이브러리</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./modu.css?v=20261205-rebuild-01">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
 </head>
 <body data-page="dashboard" class="market-page">
-  <div class="market-shell">
-    <header class="market-header">
-      <div class="market-header-inner">
-        <a class="side-brand" href="./index.html" aria-label="MODU 홈"><span class="brand-mark">M.</span><span>MODU</span></a>
-        <label class="market-global-search"><span>⌕</span><input id="resource-search" type="search" placeholder="어떤 자료를 찾고 있나요?" autocomplete="off"><kbd>검색</kbd></label>
-        <div class="market-header-actions">
-          <button class="market-login-link" id="top-profile-button"><img id="top-avatar" alt="" hidden><span id="top-avatar-fallback">M</span><span id="side-name">불러오는 중</span></button>
-          <button class="market-signout" id="logout-button">로그아웃</button>
-          <button class="mobile-menu" id="mobile-menu" aria-label="전체 메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-main">
+        <a class="brand" href="./index.html" aria-label="MODU 홈"><span class="brand-symbol">m</span><span class="brand-word">modu</span></a>
+        <label class="search-field" for="resource-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="resource-search" type="search" placeholder="자료 이름이나 키워드 검색" autocomplete="off">
+          <kbd>검색</kbd>
+        </label>
+        <div class="header-account">
+          <button id="top-profile-button" class="profile-trigger" type="button" aria-label="내 계정">
+            <span class="avatar-wrap"><img id="top-avatar" alt="" hidden><span id="top-avatar-fallback">M</span></span>
+            <span id="side-name" class="profile-name">계정 확인 중</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg>
+          </button>
+          <button id="logout-button" class="logout-button" type="button">로그아웃</button>
+          <button id="mobile-menu" class="mobile-menu" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
         </div>
       </div>
-      <nav class="market-nav" id="sidebar" aria-label="전체 메뉴">
-        <button class="side-link active" data-view="overview">홈</button>
-        <button class="side-link" data-view="resources">전체 자료</button>
-        <button class="side-link" data-view="favorites">즐겨찾기</button>
-        <button class="side-link" data-view="downloads">다운로드 기록</button>
+      <nav id="sidebar" class="primary-nav" aria-label="주요 메뉴">
+        <div class="nav-links">
+          <button class="nav-link active" type="button" data-view="overview">둘러보기</button>
+          <button class="nav-link" type="button" data-view="resources">전체 자료</button>
+          <button class="nav-link" type="button" data-view="favorites">저장한 자료</button>
+          <button class="nav-link" type="button" data-view="downloads">다운로드 기록</button>
+        </div>
+        <span class="nav-caption">ROBLOX CREATOR LIBRARY</span>
       </nav>
     </header>
 
-    <main class="main-area market-main">
-      
-
+    <main class="main-content">
       <section class="view active" id="view-overview">
-        <div class="market-hero">
-          <div class="market-hero-copy">
-            <span class="market-eyebrow">A TOOLBOX FOR ROBLOX CREATORS</span>
-            <h1>상상을 만드는 데 필요한 것,<br><em>여기서 시작해요.</em></h1>
-            <p>직접 만든 시스템과 모델을 나누고,<br>다른 크리에이터의 작업에서 새로운 아이디어를 얻어보세요.</p>
-            <div class="market-hero-actions"><button class="market-cta" data-go="resources">자료 둘러보기 <span>↗</span></button><span class="market-free-note">크리에이터가 함께 채우는 자료실</span></div>
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <span class="eyebrow"><i></i> ROBLOX RESOURCE LIBRARY</span>
+            <h1>만드는 사람에게<br>필요한 자료를 <em>모두.</em></h1>
+            <p>게임 제작에 바로 참고할 수 있는 시스템, 모델, 스크립트를 한곳에서 찾아보세요.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" type="button" data-go="resources">자료 둘러보기 <span>↗</span></button>
+              <span class="hero-subnote"><b>FREE</b> 모든 자료 무료 배포</span>
+            </div>
           </div>
-          <div class="market-hero-art" aria-hidden="true">
-            <div class="hero-3d-shadow"></div><div class="hero-3d-orbit"></div>
-            <div class="hero-asset-stack"><div class="asset-sheet sheet-back"><span>MODEL</span><b>◇</b><small>3D ASSET</small></div><div class="asset-sheet sheet-mid"><span>SCRIPT</span><b>&lt;/&gt;</b><small>CODE BLOCK</small></div><div class="asset-sheet sheet-front"><span>MODU / 001</span><b>M.</b><small>CREATOR RESOURCE</small></div></div>
-            <div class="hero-float-card float-card-one"><b>MAKE</b><span>SHARE YOUR WORK</span></div>
-            <div class="hero-float-card float-card-two"><strong>RBX</strong><span>CREATOR TOOLKIT</span></div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+            <div class="visual-core"><span class="core-mark">m.</span><small>CREATOR<br>RESOURCES</small></div>
+            <div class="visual-tile tile-system"><span class="tile-icon">⌘</span><b>SYSTEM</b><small>READY TO USE</small></div>
+            <div class="visual-tile tile-model"><span class="tile-icon">◇</span><b>3D MODEL</b><small>BUILD YOUR WORLD</small></div>
+            <div class="visual-tile tile-script"><span class="tile-icon">&lt;/&gt;</span><b>SCRIPT</b><small>MAKE IT WORK</small></div>
+            <div class="visual-index">MODU / RESOURCE 001</div>
           </div>
-          <div class="market-hero-index">BUILT BY CREATORS · FOR CREATORS</div>
-        </div>
+          <div class="hero-bottom"><span>01</span><span class="hero-bottom-line"></span><span>필요한 자료를 찾고, 다음 작업을 시작하세요.</span></div>
+        </section>
 
-        <div class="market-quick-categories" aria-label="자료 카테고리">
-          <button data-go="resources" data-pick-category="system"><span>시스템</span></button>
-          <button data-go="resources" data-pick-category="model"><span>모델</span></button>
-          <button data-go="resources" data-pick-category="script"><span>스크립트</span></button>
-          <button data-go="resources" data-pick-category="other"><span>기타 자료</span></button>
-          <button data-go="resources" data-pick-category="all"><span>전체 자료 보기 ↗</span></button>
-        </div>
+        <section class="category-section">
+          <div class="section-heading compact-heading"><div><span class="eyebrow">EXPLORE BY CATEGORY</span><h2>어떤 자료를 찾고 있나요?</h2></div><span class="heading-note">카테고리별로 빠르게 찾아보세요.</span></div>
+          <div class="category-grid">
+            <button class="category-tile" type="button" data-go="resources" data-pick-category="system"><span class="category-icon icon-system">⌘</span><span class="category-text"><b>시스템</b><small>게임 기능과 시스템</small></span><span class="category-arrow">↗</span></button>
+            <button class="category-tile" type="button" data-go="resources" data-pick-category="model"><span class="category-icon icon-model">◇</span><span class="category-text"><b>모델</b><small>월드를 채우는 3D 에셋</small></span><span class="category-arrow">↗</span></button>
+            <button class="category-tile" type="button" data-go="resources" data-pick-category="script"><span class="category-icon icon-script">&lt;/&gt;</span><span class="category-text"><b>스크립트</b><small>개발에 활용하는 코드</small></span><span class="category-arrow">↗</span></button>
+            <button class="category-tile" type="button" data-go="resources" data-pick-category="other"><span class="category-icon icon-other">▤</span><span class="category-text"><b>기타 자료</b><small>제작에 필요한 여러 리소스</small></span><span class="category-arrow">↗</span></button>
+          </div>
+        </section>
 
-        <div class="market-section-head recent-head">
-          <div><span class="market-eyebrow">FRESHLY ADDED</span><h2>새로 추가된 자료</h2></div>
-          <button class="market-more" data-go="resources">전체 자료 보기 ↗</button>
-        </div>
-        <div id="recent-resources" class="resource-grid compact-grid market-resource-grid product-grid"><div class="empty-state">자료를 불러오는 중…</div></div>
+        <section class="catalog-section">
+          <div class="section-heading"><div><span class="eyebrow">JUST ARRIVED</span><h2>새로 등록된 자료</h2><p>가장 최근에 추가된 자료를 확인해 보세요.</p></div><button class="text-link" type="button" data-go="resources">전체 자료 보기 <span>→</span></button></div>
+          <div id="recent-resources" class="resource-grid"><div class="loading-state">자료를 불러오고 있어요…</div></div>
+        </section>
 
-        <div class="market-section-head popular-head">
-          <div><span class="market-eyebrow">COMMUNITY PICKS</span><h2>크리에이터가 많이 찾는 자료</h2></div>
-          <button class="market-more" data-go="resources">전체 자료 보기 ↗</button>
-        </div>
-        <div id="popular-resources" class="resource-grid compact-grid market-resource-grid product-grid"><div class="empty-state">인기 자료를 불러오는 중…</div></div>
-        <div class="market-bottom-note"><strong>모든 자료는 MODU에서 나누는 개발 자료</strong><span>필요한 리소스를 찾고, 제작에 활용하고, 나만의 작업도 공유해 보세요.</span></div>
+        <section class="catalog-section popular-section">
+          <div class="section-heading"><div><span class="eyebrow">POPULAR THIS WEEK</span><h2>많이 찾는 자료</h2><p>다른 제작자들이 자주 이용하는 자료예요.</p></div><button class="text-link" type="button" data-go="resources">자료 더 보기 <span>→</span></button></div>
+          <div id="popular-resources" class="resource-grid"><div class="loading-state">자료를 불러오고 있어요…</div></div>
+        </section>
+
+        <section class="closing-strip"><div class="closing-mark">m.</div><div><b>찾던 자료가 없다면, 조금 더 둘러보세요.</b><p>MODU 라이브러리는 새로운 자료로 계속 채워집니다.</p></div><button class="button button-dark" type="button" data-go="resources">라이브러리 열기 <span>↗</span></button></section>
       </section>
 
       <section class="view" id="view-resources">
-        <div class="market-page-title"><span class="market-eyebrow">THE RESOURCE LIBRARY</span><h1>전체 자료</h1><p>Roblox 제작에 필요한 자료를 찾아보세요.</p></div>
-        <div class="market-toolbar">
-          <div class="filter-row" id="category-filters">
-            <button class="filter-chip active" data-category="all">전체</button><button class="filter-chip" data-category="system">시스템</button><button class="filter-chip" data-category="model">모델</button><button class="filter-chip" data-category="script">스크립트</button><button class="filter-chip" data-category="other">기타</button>
-          </div>
-        </div>
-        <div id="all-resources" class="resource-grid market-resource-grid product-grid"><div class="empty-state">자료를 불러오는 중…</div></div>
+        <div class="page-intro"><span class="eyebrow">THE LIBRARY</span><h1>전체 자료</h1><p>필요한 개발 자료를 검색하고 카테고리별로 찾아보세요.</p></div>
+        <div class="library-toolbar"><div id="category-filters" class="filter-list">
+          <button class="filter-chip active" type="button" data-category="all">전체 자료</button>
+          <button class="filter-chip" type="button" data-category="system">시스템</button>
+          <button class="filter-chip" type="button" data-category="model">모델</button>
+          <button class="filter-chip" type="button" data-category="script">스크립트</button>
+          <button class="filter-chip" type="button" data-category="other">기타</button>
+        </div><span class="toolbar-note">모든 자료는 무료로 제공됩니다.</span></div>
+        <div id="all-resources" class="resource-grid library-grid"><div class="loading-state">자료를 불러오고 있어요…</div></div>
       </section>
 
       <section class="view" id="view-favorites">
-        <div class="market-page-title"><span class="market-eyebrow">YOUR COLLECTION</span><h1>즐겨찾기</h1><p>다시 보고 싶은 자료를 모아둘 수 있어요.</p></div>
-        <div id="favorite-resources" class="resource-grid market-resource-grid product-grid"><div class="empty-state">즐겨찾기를 불러오는 중…</div></div>
+        <div class="page-intro"><span class="eyebrow">YOUR SAVED LIST</span><h1>저장한 자료</h1><p>나중에 다시 보고 싶은 자료를 모아둘 수 있어요.</p></div>
+        <div id="favorite-resources" class="resource-grid library-grid"><div class="loading-state">목록을 불러오고 있어요…</div></div>
       </section>
 
       <section class="view" id="view-downloads">
-        <div class="market-page-title"><span class="market-eyebrow">DOWNLOAD ACTIVITY</span><h1>다운로드 기록</h1><p>MODU에서 다운로드한 자료를 확인할 수 있어요.</p></div>
-        <div class="content-card"><div id="download-history" class="history-list"><div class="empty-state">기록을 불러오는 중…</div></div></div>
+        <div class="page-intro"><span class="eyebrow">DOWNLOAD HISTORY</span><h1>다운로드 기록</h1><p>MODU에서 이용한 자료를 다시 확인할 수 있어요.</p></div>
+        <div class="history-panel"><div class="history-panel-head"><b>최근 다운로드</b><span>최대 100개 기록</span></div><div id="download-history" class="history-list"><div class="loading-state">기록을 불러오고 있어요…</div></div></div>
       </section>
 
       <section class="view" id="view-account">
-        <div class="market-page-title"><span class="market-eyebrow">MY MODU</span><h1>내 계정</h1><p>MODU에 연결된 Discord 계정 정보입니다.</p></div>
-        <div class="account-card"><div class="account-avatar-wrap"><img id="account-avatar" class="account-avatar" alt="" hidden><div id="account-avatar-fallback" class="account-avatar fallback">M</div></div><div class="account-info"><span class="eyebrow">DISCORD ACCOUNT</span><h2 id="account-name">불러오는 중</h2><p id="account-id">Discord 계정 연결됨</p></div></div>
-        <div class="content-card account-settings"><h2>프로필 표시 이름</h2><p>MODU 화면에 표시되는 이름입니다. Discord 계정 자체의 이름은 변경되지 않습니다.</p><form id="profile-form"><label class="form-label" for="display-name">표시 이름</label><input id="display-name" maxlength="40" required><button class="btn btn-primary" type="submit">변경 사항 저장</button></form></div>
+        <div class="page-intro"><span class="eyebrow">ACCOUNT SETTINGS</span><h1>내 계정</h1><p>MODU에 연결된 Discord 계정과 표시 정보를 관리합니다.</p></div>
+        <div class="account-layout">
+          <div class="account-card"><div class="account-avatar-wrap"><img id="account-avatar" alt="" hidden><span id="account-avatar-fallback">M</span></div><div class="account-details"><span class="account-label">CONNECTED DISCORD</span><h2 id="account-name">계정 확인 중</h2><p id="account-id">Discord 계정 연결됨</p><span class="connected-state"><i></i> 연결됨</span></div></div>
+          <form id="profile-form" class="profile-form"><div><span class="eyebrow">PROFILE</span><h2>표시 이름</h2><p>MODU 화면에서 사용할 이름을 설정할 수 있어요.</p></div><label for="display-name">표시 이름</label><input id="display-name" maxlength="40" required placeholder="표시 이름 입력"><button class="button button-primary" type="submit">변경 사항 저장 <span>→</span></button></form>
+        </div>
       </section>
-      <footer class="app-footer market-footer">© 2026 MODU. All rights reserved.<span>ROBLOX CREATOR COMMUNITY LIBRARY</span></footer>
+
+      <footer class="site-footer"><a class="footer-brand" href="./index.html">modu<span>.</span></a><span>Roblox Creator Resource Library</span><span>© 2026 MODU</span></footer>
     </main>
   </div>
-  <a class="market-floating-help" href="https://discord.com/app" target="_blank" rel="noopener" aria-label="Discord에서 MODU 문의하기"><span class="help-chat-icon">?</span><span>Discord 열기</span></a>
-  <div id="toast" class="toast" role="status"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="logout-modal" class="modal-backdrop" hidden>
     <section class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="logout-title">
-      <div class="modal-mark">M.</div>
-      <span class="modal-kicker">SIGN OUT</span>
-      <h2 id="logout-title">로그아웃할까요?</h2>
-      <p>MODU에서 로그아웃하고 로그인 화면으로 이동합니다.</p>
-      <div class="modal-actions">
-        <button id="logout-cancel" class="modal-cancel" type="button">취소</button>
-        <button id="logout-confirm" class="modal-primary" type="button">로그아웃</button>
-      </div>
+      <div class="modal-symbol">m.</div><span class="eyebrow">SIGN OUT</span><h2 id="logout-title">로그아웃할까요?</h2><p>MODU에서 로그아웃하고 로그인 화면으로 이동합니다.</p>
+      <div class="modal-actions"><button id="logout-cancel" class="button button-secondary" type="button">취소</button><button id="logout-confirm" class="button button-primary" type="button">로그아웃</button></div>
     </section>
   </div>
-  <script src="./modu.js?v=20261205-modu-original-v3"></script>
+  <script src="./modu.js?v=20261205-rebuild-01"></script>
 </body>
 </html>
