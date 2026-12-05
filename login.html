@@ -21,8 +21,18 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3A18.4 18.4 0 0 0 15.2 4l-.6 1.2a16.8 16.8 0 0 0-5.2 0L8.8 4a18.4 18.4 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.7a18.5 18.5 0 0 0 5.5 2.8l1.2-1.9-1.9-.9.5-.4c3.7 1.7 7.7 1.7 11.3 0l.5.4-1.9.9 1.2 1.9a18.5 18.5 0 0 0 5.5-2.8c.5-4.8-.8-8.9-3.3-12.4ZM8.6 15.2c-1.1 0-2-.9-2-2.1s.9-2.1 2-2.1 2 .9 2 2.1-.9 2.1-2 2.1Zm6.8 0c-1.1 0-2-.9-2-2.1s.9-2.1 2-2.1 2 .9 2 2.1-.9 2.1-2 2.1Z"/></svg>
         Discord로 로그인 <span>↗</span>
       </button>
-      <div class="login-divider"></div>
-      <div class="login-note">
+      <section id="account-confirm" class="account-confirm" hidden>
+        <div class="confirm-avatar-wrap"><img id="confirm-avatar" alt="Discord 프로필" hidden><span id="confirm-avatar-fallback">M</span></div>
+        <span class="confirm-label">DISCORD ACCOUNT</span>
+        <h2 id="confirm-name">계정 확인</h2>
+        <p id="confirm-id">연결된 Discord 계정</p>
+        <h3>이 계정이 맞나요?</h3>
+        <p class="confirm-description">계속 진행하면 이 Discord 계정으로 MODU에 로그인합니다.</p>
+        <button id="confirm-account-yes" class="btn btn-primary confirm-yes" type="button">네, 맞아요 <span>→</span></button>
+        <button id="confirm-account-no" class="confirm-no" type="button">다른 계정으로 로그인</button>
+      </section>
+      <div class="login-divider" id="login-divider"></div>
+      <div class="login-note" id="login-note">
         <span class="note-check">✓</span>
         <div><strong>안전한 계정 연결</strong><small>Discord 인증을 통해 로그인합니다. MODU는 Discord 비밀번호를 직접 수집하지 않습니다.</small></div>
       </div>
@@ -31,6 +41,6 @@
     </section>
     <footer class="login-footer">© 2026 MODU · Roblox Creator Resource Platform</footer>
   </main>
-  <script src="./modu.js"></script>
+  <script src="./modu.js?v=20261205-account-confirm"></script>
 </body>
 </html>
