@@ -142,9 +142,12 @@
   function verifiedPublisher(name="TEND", verified=true) {
     const row = document.createElement("div");
     row.className = "resource-uploader";
+    const caption = document.createElement("span");
+    caption.className = "resource-uploader-caption";
+    caption.textContent = "올린 사람";
     const label = document.createElement("span");
     label.textContent = name || "TEND";
-    row.append(label);
+    row.append(caption,label);
     if (verified) {
       const mark = document.createElement("span");
       mark.className = "verified-mark";
