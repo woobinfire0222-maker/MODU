@@ -91,6 +91,18 @@
     </main>
   </div>
   <div id="toast" class="toast" role="status"></div>
-  <script src="./modu.js?v=20261204-debug4"></script>
+  <div id="logout-modal" class="modal-backdrop" hidden>
+    <section class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+      <div class="modal-mark">M.</div>
+      <span class="modal-kicker">SIGN OUT</span>
+      <h2 id="logout-title">로그아웃할까요?</h2>
+      <p>MODU에서 로그아웃하고 로그인 화면으로 이동합니다.</p>
+      <div class="modal-actions">
+        <button id="logout-cancel" class="modal-cancel" type="button">취소</button>
+        <button id="logout-confirm" class="modal-primary" type="button">로그아웃</button>
+      </div>
+    </section>
+  </div>
+  <script src="./modu.js?v=20261205-market-ui"></script>
 </body>
 </html>
