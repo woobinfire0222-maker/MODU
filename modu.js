@@ -363,11 +363,66 @@
     notify("표시 이름을 저장했어요.");
   }
 
-  async function signOut() {
+  async function performSignOut() {
     if (!supabase) return;
+    const confirmButton = $("#logout-confirm");
+    if (confirmButton) { confirmButton.disabled = true; confirmButton.textContent = "로그아웃 중…"; }
     const {error} = await supabase.auth.signOut();
-    if (error) { console.error(error); return notify("로그아웃하지 못했어요."); }
+    if (error) {
+      console.error(error);
+      if (confirmButton) { confirmButton.disabled = false; confirmButton.textContent = "로그아웃"; }
+      return notify("로그아웃하지 못했어요.");
+    }
     location.replace(basePath()+"login.html");
+  }
+
+  function openLogoutConfirm() {
+    const modal = $("#logout-modal");
+    if (!modal) return performSignOut();
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    $("#logout-cancel")?.focus();
+  }
+
+  function closeLogoutConfirm() {
+    const modal = $("#logout-modal");
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    const confirmButton = $("#logout-confirm");
+    if (confirmButton) { confirmButton.disabled = false; confirmButton.textContent = "로그아웃"; }
+  }
+
+  function showAccountConfirmation(user) {
+    const name = displayName(user);
+    const avatar = avatarUrl(user);
+    $("#discord-login")?.setAttribute("hidden", "");
+    $("#login-note")?.setAttribute("hidden", "");
+    $("#login-divider")?.setAttribute("hidden", "");
+    $("#account-confirm")?.removeAttribute("hidden");
+    setText("#confirm-name", name);
+    setText("#confirm-id", discordId(user) ? "Discord ID · " + discordId(user) : "Discord 계정이 연결되었습니다.");
+    setImage($("#confirm-avatar"), $("#confirm-avatar-fallback"), avatar, name);
+    $("#confirm-account-yes")?.addEventListener("click", () => {
+      location.replace(basePath()+"dashboard.html");
+    }, {once:true});
+    $("#confirm-account-no")?.addEventListener("click", async () => {
+      const button = $("#confirm-account-no");
+      if (button) { button.disabled = true; button.textContent = "계정 연결 해제 중…"; }
+      const {error} = await supabase.auth.signOut();
+      if (error) {
+        console.error(error);
+        if (button) { button.disabled = false; button.textContent = "다른 계정으로 로그인"; }
+        setText("#login-error", "계정을 변경하지 못했어요. 다시 시도해 주세요.");
+        return;
+      }
+      $("#account-confirm")?.setAttribute("hidden", "");
+      $("#discord-login")?.removeAttribute("hidden");
+      $("#login-note")?.removeAttribute("hidden");
+      $("#login-divider")?.removeAttribute("hidden");
+      if (button) { button.disabled = false; button.textContent = "다른 계정으로 로그인"; }
+      setText("#login-error", "");
+    }, {once:true});
   }
 
   async function init() {
@@ -378,7 +433,7 @@
     }
     if (page === "login") {
       const {data:{session}} = await supabase.auth.getSession();
-      if (session?.user) location.replace(basePath()+"dashboard.html");
+      if (session?.user) showAccountConfirmation(session.user);
       $("#discord-login")?.addEventListener("click",signIn);
       return;
     }
@@ -414,7 +469,11 @@
         renderResources();
       });
       $("#profile-form")?.addEventListener("submit",saveProfile);
-      $("#logout-button")?.addEventListener("click",signOut);
+      $("#logout-button")?.addEventListener("click",openLogoutConfirm);
+      $("#logout-cancel")?.addEventListener("click",closeLogoutConfirm);
+      $("#logout-confirm")?.addEventListener("click",performSignOut);
+      $("#logout-modal")?.addEventListener("click",event=>{ if(event.target.id==="logout-modal") closeLogoutConfirm(); });
+      document.addEventListener("keydown",event=>{ if(event.key==="Escape" && !$("#logout-modal")?.hidden) closeLogoutConfirm(); });
       $("#top-profile-button")?.addEventListener("click",()=>switchView("account"));
       $("#mobile-menu")?.addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
     }
