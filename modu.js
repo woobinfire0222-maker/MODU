@@ -232,10 +232,12 @@ function renderResourceList(target,items,title,text,popular=false) {
   function closeResourceDetail() { const modal=$("#resource-detail-modal");if(!modal)return;modal.hidden=true;document.body.classList.remove("detail-open");detailResource=null; }
   function bindDetailEvents() {
     $$("[data-detail-close]").forEach(el=>el.addEventListener("click",closeResourceDetail));
-    $$("#detail-prev")?.addEventListener("click",()=>{if(!detailImages.length)return;detailImageIndex=(detailImageIndex-1+detailImages.length)%detailImages.length;renderDetailImage()});
-    $$("#detail-next")?.addEventListener("click",()=>{if(!detailImages.length)return;detailImageIndex=(detailImageIndex+1)%detailImages.length;renderDetailImage()});
-    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&$$("#resource-detail-modal")&&!$$("#resource-detail-modal").hidden)closeResourceDetail();if($$("#resource-detail-modal")&&!$$("#resource-detail-modal").hidden&&detailImages.length>1){if(event.key==="ArrowLeft")$$("#detail-prev").click();if(event.key==="ArrowRight")$$("#detail-next").click()}});
-    $$("#detail-image")?.addEventListener("error",()=>{if($$("#detail-image"))$$("#detail-image").alt="이미지를 불러오지 못했어요."});
+    $("#detail-prev")?.addEventListener("click",()=>{if(!detailImages.length)return;detailImageIndex=(detailImageIndex-1+detailImages.length)%detailImages.length;renderDetailImage()});
+    $("#detail-next")?.addEventListener("click",()=>{if(!detailImages.length)return;detailImageIndex=(detailImageIndex+1)%detailImages.length;renderDetailImage()});
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape"&&$("#resource-detail-modal")&&!$("#resource-detail-modal").hidden)closeResourceDetail();
+      if($("#resource-detail-modal")&&!$("#resource-detail-modal").hidden&&detailImages.length>1){if(event.key==="ArrowLeft")$("#detail-prev").click();if(event.key==="ArrowRight")$("#detail-next").click()}
+    });
   }
   async function toggleFavorite(resourceId,button) {
     if (!currentUser) return redirectToLogin();
