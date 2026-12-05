@@ -125,6 +125,26 @@
     </main>
   </div>
 
+  <div id="resource-detail-modal" class="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="detail-backdrop" data-detail-close></div>
+    <section class="detail-panel">
+      <button class="detail-close" type="button" data-detail-close aria-label="상세 보기 닫기">×</button>
+      <div class="detail-gallery">
+        <button id="detail-prev" class="gallery-arrow" type="button" aria-label="이전 이미지">‹</button>
+        <img id="detail-image" alt="자료 이미지">
+        <button id="detail-next" class="gallery-arrow" type="button" aria-label="다음 이미지">›</button>
+        <div id="detail-image-count" class="gallery-count"></div>
+      </div>
+      <div class="detail-content">
+        <div id="detail-publisher" class="detail-publisher"></div>
+        <div id="detail-meta" class="detail-meta"></div>
+        <h2 id="detail-title"></h2>
+        <p id="detail-summary" class="detail-summary"></p>
+        <div id="detail-description" class="detail-description"></div>
+        <div class="detail-bottom"><span id="detail-version"></span><button id="detail-download" class="button button-primary" type="button">다운로드 ↓</button></div>
+      </div>
+    </section>
+  </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="logout-modal" class="modal-backdrop" hidden>
     <section class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="logout-title">
