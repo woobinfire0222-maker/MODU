@@ -285,8 +285,11 @@ function renderResourceList(target,items,title,text,popular=false) {
       if (error || !data?.signedUrl) throw error || new Error("Signed URL unavailable");
       const {error:logError} = await supabase.from("modu_downloads").insert({user_id:currentUser.id,resource_id:resource.id});
       if (logError) throw logError;
+      resource.downloads_count = Number(resource.downloads_count || 0) + 1;
+      setText("#detail-version","버전 "+(resource.version||"1.0.0")+" · 다운로드 "+resource.downloads_count.toLocaleString("ko-KR"));
       downloads.unshift({resource_id:resource.id,created_at:new Date().toISOString(),resource});
       renderDownloads();
+      renderRecent();
       window.location.assign(data.signedUrl);
     } catch (error) {
       console.error("MODU download failed:",error);
