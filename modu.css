@@ -11,7 +11,7 @@ a{color:inherit;text-decoration:none}
 .site-shell{min-height:100vh}
 .site-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(40,34,65,.07)}
 .header-main{height:76px;width:min(1320px,calc(100% - 64px));margin:auto;display:grid;grid-template-columns:190px minmax(220px,520px) 1fr;align-items:center;gap:30px}
-.brand{display:inline-flex;align-items:center;gap:9px;width:max-content}
+.brand{display:inline-flex;align-items:center;gap:9px;width:max-content}.brand-logo{width:36px;height:36px;display:block;object-fit:contain;flex:0 0 auto;background:#fff;border-radius:9px}.footer-logo-image{width:28px;height:28px;object-fit:contain;background:#fff;border-radius:7px;vertical-align:middle;margin-right:7px}.login-brand img{width:36px;height:36px;object-fit:contain;background:#fff;border-radius:9px;display:block}
 .brand-symbol{width:34px;height:34px;display:grid;place-items:center;background:var(--accent);border-radius:11px;color:#fff;font-size:23px;font-weight:900;letter-spacing:-.1em;padding:0 2px 4px 0}
 .brand-word{font-size:24px;font-weight:900;letter-spacing:-.09em}
 .search-field{height:44px;display:flex;align-items:center;gap:11px;padding:0 14px;background:#f7f6fa;border:1px solid #efedf4;border-radius:13px;transition:border-color .18s,background .18s,box-shadow .18s}
