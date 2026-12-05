@@ -153,7 +153,8 @@
             image.src = data.signedUrl;
             image.alt = resource.title + " 미리보기";
             image.onerror = () => image.remove();
-            thumb.replaceChildren(image);\n            thumb.append(badge);
+            thumb.replaceChildren(image);
+            thumb.append(badge);
           }
         });
     }
@@ -174,7 +175,10 @@
     const title = document.createElement("h3");
     const resourceCode = String(resource.slug || resource.id || "").replace(/[^a-z0-9]/gi,"").slice(0,6).toUpperCase();
     title.textContent = (resourceCode ? "[" + resourceCode + "] " : "") + resource.title;
-    const price = document.createElement("div");\n    price.className = "resource-price";\n    price.textContent = "무료 배포";\n    const summary = document.createElement("p");
+    const price = document.createElement("div");
+    price.className = "resource-price";
+    price.textContent = "무료 배포";
+    const summary = document.createElement("p");
     summary.textContent = resource.summary || resource.description || "MODU에서 제공하는 무료 Roblox 개발 자료입니다.";
     const actions = document.createElement("div");
     actions.className = "resource-actions";
@@ -471,7 +475,8 @@
       });
       $$("[data-view]").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.view)));
       $$("[data-go]").forEach(button=>button.addEventListener("click",()=>{ if(button.dataset.pickCategory){selectedCategory=button.dataset.pickCategory; $("#category-filters .filter-chip").forEach(item=>item.classList.toggle("active",item.dataset.category===selectedCategory)); } switchView(button.dataset.go); }));
-      $("#resource-search")?.addEventListener("focus",()=>{ if(selectedView!=="resources") switchView("resources"); });\n      $("#resource-search")?.addEventListener("input",renderResources);
+      $("#resource-search")?.addEventListener("focus",()=>{ if(selectedView!=="resources") switchView("resources"); });
+      $("#resource-search")?.addEventListener("input",renderResources);
       $("#category-filters")?.addEventListener("click",event=>{
         const button=event.target.closest("[data-category]");
         if (!button) return;
