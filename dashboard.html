@@ -40,6 +40,7 @@
           <button class="nav-link" type="button" data-view="resources">전체 자료</button>
           <button class="nav-link" type="button" data-view="favorites">저장한 자료</button>
           <button class="nav-link" type="button" data-view="downloads">다운로드 기록</button>
+          <button class="nav-link" type="button" data-view="support">문의센터</button>
         </div>
         <span class="nav-caption">ROBLOX CREATOR LIBRARY</span>
       </nav>
@@ -114,6 +115,23 @@
         </div>
       </section>
 
+      <section class="view" id="view-support">
+        <div class="page-intro"><span class="eyebrow">MODU SUPPORT</span><h1>문의센터</h1><p>MODU 이용 중 궁금한 점이나 문제가 있다면 문의를 남겨 주세요.</p></div>
+        <div class="support-layout">
+          <form id="support-create-form" class="support-form">
+            <div><span class="eyebrow">NEW INQUIRY</span><h2>새 문의 작성</h2><p>접수한 문의는 이곳에서 운영팀 답변을 확인할 수 있어요.</p></div>
+            <label>문의 유형<select id="support-category" required><option value="general">일반 문의</option><option value="resource">자료 문의</option><option value="download">다운로드 문제</option><option value="account">계정 문의</option><option value="report">자료 신고</option><option value="other">기타</option></select></label>
+            <label>제목<input id="support-subject" maxlength="120" required placeholder="문의 제목을 입력해 주세요."></label>
+            <label>문의 내용<textarea id="support-content" rows="6" maxlength="5000" required placeholder="문의할 내용을 자세히 작성해 주세요."></textarea></label>
+            <button id="support-create-button" class="button button-primary" type="submit">문의 접수 <span>→</span></button>
+          </form>
+          <div class="support-history">
+            <div class="support-history-head"><div><span class="eyebrow">MY INQUIRIES</span><h2>내 문의 내역</h2></div><button id="support-refresh" class="button button-secondary" type="button">새로고침</button></div>
+            <div id="support-ticket-list" class="support-ticket-list"><div class="loading-state">문의 내역을 불러오고 있어요…</div></div>
+            <section id="support-conversation" class="support-conversation" hidden><div class="support-conversation-head"><h3 id="support-conversation-title"></h3><span id="support-conversation-status"></span></div><div id="support-messages" class="support-messages"></div><form id="support-reply-form" class="support-reply-form"><textarea id="support-reply-content" rows="3" maxlength="5000" required placeholder="추가 내용을 입력해 주세요."></textarea><button id="support-reply-button" class="button button-primary" type="submit">메시지 보내기</button></form></section>
+          </div>
+        </div>
+      </section>
       <footer class="site-footer"><a class="footer-brand" href="./index.html" aria-label="MODU 홈"><img class="footer-logo-image" src="./1.png" alt="MODU"></a><span>Roblox Creator Resource Library</span><span>© 2026 MODU</span></footer>
     </main>
   </div>
@@ -145,6 +163,6 @@
       <div class="modal-actions"><button id="logout-cancel" class="button button-secondary" type="button">취소</button><button id="logout-confirm" class="button button-primary" type="button">로그아웃</button></div>
     </section>
   </div>
-  <script src="./modu.js?v=20261205-download-count-01"></script>
+  <script src="./modu.js?v=20261205-support-01"></script>
 </body>
 </html>
