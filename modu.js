@@ -167,14 +167,14 @@
     const version = document.createElement("span");
     version.className = "resource-free-label";
     version.textContent = "무료 배포";
-    meta.append(category, version);
+    meta.append(category);
     const brand = document.createElement("div");
     brand.className = "resource-brand";
     brand.textContent = "MODU";
     const title = document.createElement("h3");
     const resourceCode = String(resource.slug || resource.id || "").replace(/[^a-z0-9]/gi,"").slice(0,6).toUpperCase();
     title.textContent = (resourceCode ? "[" + resourceCode + "] " : "") + resource.title;
-    const summary = document.createElement("p");
+    const price = document.createElement("div");\n    price.className = "resource-price";\n    price.textContent = "무료 배포";\n    const summary = document.createElement("p");
     summary.textContent = resource.summary || resource.description || "MODU에서 제공하는 무료 Roblox 개발 자료입니다.";
     const actions = document.createElement("div");
     actions.className = "resource-actions";
@@ -193,7 +193,7 @@
     badge.className = "product-status-badge" + (popular ? " hot" : " new");
     badge.textContent = popular ? (index === 0 ? "HOT" : index < 3 ? "BEST" : "POPULAR") : "NEW";
     thumb.append(badge);
-    body.append(brand,meta,title,summary,actions);
+    body.append(brand,meta,title,price,summary,actions);
     card.append(thumb,body);
     return card;
   }
@@ -471,7 +471,7 @@
       });
       $$("[data-view]").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.view)));
       $$("[data-go]").forEach(button=>button.addEventListener("click",()=>{ if(button.dataset.pickCategory){selectedCategory=button.dataset.pickCategory; $("#category-filters .filter-chip").forEach(item=>item.classList.toggle("active",item.dataset.category===selectedCategory)); } switchView(button.dataset.go); }));
-      $("#resource-search")?.addEventListener("input",()=>{ switchView("resources"); renderResources(); });
+      $("#resource-search")?.addEventListener("focus",()=>{ if(selectedView!=="resources") switchView("resources"); });\n      $("#resource-search")?.addEventListener("input",renderResources);
       $("#category-filters")?.addEventListener("click",event=>{
         const button=event.target.closest("[data-category]");
         if (!button) return;
