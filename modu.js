@@ -155,72 +155,30 @@
     return row;
   }
   function resourceCard(resource,popular=false,index=0) {
-    const card = document.createElement("article");
-    card.className = "resource-card";
-    const thumb = document.createElement("div");
-    thumb.className = "resource-thumb";
-    thumb.textContent = resource.category === "model" ? "◇" : resource.category === "script" ? "</>" : resource.category === "system" ? "⌘" : "▤";
-    const badge = document.createElement("span");
-    badge.className = "product-status-badge" + (popular ? " hot" : "");
-    badge.textContent = popular ? (index === 0 ? "POPULAR" : "PICK") : "NEW";
+    const card=document.createElement("article");card.className="resource-card";
+    const thumb=document.createElement("div");thumb.className="resource-thumb";
+    thumb.textContent=resource.category==="model"?"◇":resource.category==="script"?"</>":resource.category==="system"?"⌘":"▤";
+    const badge=document.createElement("span");badge.className="product-status-badge"+(popular?" hot":"");badge.textContent=popular?(index===0?"POPULAR":"PICK"):"NEW";
     thumb.append(badge);
-    thumb.dataset.action="details";thumb.dataset.resourceId=resource.id;thumb.tabIndex=0;thumb.setAttribute("role","button");
-    if (resource.thumbnail_path && supabase) {
-      supabase.storage.from("modu-resources").createSignedUrl(resource.thumbnail_path,300)
-        .then(({data,error}) => {
-          if (!error && data?.signedUrl && card.isConnected) {
-            const image = document.createElement("img");
-            image.src = data.signedUrl;
-            image.alt = (resource.title || "자료") + " 미리보기";
-            image.loading = "lazy";
-            image.onerror = () => image.remove();
-            thumb.replaceChildren(image,badge);
-          }
-        }).catch(error => console.warn("MODU thumbnail:",error));
-    }
-    const body = document.createElement("div");
-    body.className = "resource-body";
-    const brand = document.createElement("div");
-    brand.className = "resource-brand";
-    brand.textContent = "MODU RESOURCE";
-    const uploader = verifiedPublisher(resource.uploader_name || "TEND",resource.uploader_verified !== false);
-    const meta = document.createElement("div");
-    meta.className = "resource-meta";
-    const category = document.createElement("span");
-    category.className = "resource-category";
-    category.textContent = categoryName(resource.category);
-    const free = document.createElement("span");
-    free.className = "resource-free-label";
-    free.textContent = "무료 배포";
-    meta.append(category,free);
-    const title = document.createElement("h3");
-    title.textContent = resource.title || "이름 없는 자료";
-    const price = document.createElement("div");
-    price.className = "resource-price";
-    price.textContent = "FREE";
-    const summary = document.createElement("p");
-    summary.textContent = resource.summary || resource.description || "Roblox 제작에 활용할 수 있는 MODU 무료 자료입니다.";
-    const actions = document.createElement("div");
-    actions.className = "resource-actions";
-    const favorite = document.createElement("button");
-    favorite.className = "small-btn favorite" + (favorites.has(resource.id) ? " active" : "");
-    favorite.type = "button";
-    favorite.dataset.action = "favorite";
-    favorite.dataset.resourceId = resource.id;
-    favorite.textContent = favorites.has(resource.id) ? "★ 저장됨" : "☆ 저장";
-    const download = document.createElement("button");
-    download.className = "small-btn primary";
-    download.type = "button";
-    download.dataset.action = "download";
-    download.dataset.resourceId = resource.id;
-    download.textContent = "다운로드 ↓";
+    const coverUrl=publicImageUrl(resourceImagePaths(resource)[0]);
+    if(coverUrl){const image=document.createElement("img");image.src=coverUrl;image.alt=(resource.title||"자료")+" 미리보기";image.loading="lazy";image.onerror=()=>image.remove();thumb.replaceChildren(image,badge)}
+    thumb.dataset.action="details";thumb.dataset.resourceId=resource.id;thumb.tabIndex=0;thumb.setAttribute("role","button");thumb.setAttribute("aria-label",(resource.title||"자료")+" 상세 보기");
+    const body=document.createElement("div");body.className="resource-body";
+    const brand=document.createElement("div");brand.className="resource-brand";brand.textContent="MODU RESOURCE";
+    const uploader=verifiedPublisher(resource.uploader_name||"TEND",resource.uploader_verified!==false);
+    const meta=document.createElement("div");meta.className="resource-meta";
+    const category=document.createElement("span");category.className="resource-category";category.textContent=categoryName(resource.category);
+    const free=document.createElement("span");free.className="resource-free-label";free.textContent="무료 배포";meta.append(category,free);
+    const title=document.createElement("h3");title.textContent=resource.title||"이름 없는 자료";
+    const price=document.createElement("div");price.className="resource-price";price.textContent="FREE";
+    const summary=document.createElement("p");summary.textContent=resource.summary||resource.description||"Roblox 제작에 활용할 수 있는 MODU 무료 자료입니다.";
+    const actions=document.createElement("div");actions.className="resource-actions";
     const details=document.createElement("button");details.className="small-btn";details.type="button";details.dataset.action="details";details.dataset.resourceId=resource.id;details.textContent="상세 보기 ↗";
-    actions.append(details,favorite,download);
-    body.append(brand,meta,title,price,summary,actions);
-    card.append(thumb,body);
-    return card;
+    const favorite=document.createElement("button");favorite.className="small-btn favorite"+(favorites.has(resource.id)?" active":"");favorite.type="button";favorite.dataset.action="favorite";favorite.dataset.resourceId=resource.id;favorite.textContent=favorites.has(resource.id)?"★ 저장됨":"☆ 저장";
+    const download=document.createElement("button");download.className="small-btn primary";download.type="button";download.dataset.action="download";download.dataset.resourceId=resource.id;download.textContent="다운로드 ↓";
+    actions.append(details,favorite,download);body.append(brand,uploader,meta,title,price,summary,actions);card.append(thumb,body);return card;
   }
-  function renderResourceList(target,items,title,text,popular=false) {
+function renderResourceList(target,items,title,text,popular=false) {
     if (!target) return;
     target.replaceChildren();
     if (!items.length) {
