@@ -296,3 +296,27 @@ body.modal-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.market-cta,.market-quick-categories button,.resource-thumb img{transition:none}}
 
 .resource-price{margin:1px 0 6px;color:#3979d8;font-size:12px;font-weight:950;letter-spacing:-.025em}
+
+/* MODU's own visual language: modular resource cards, not a marketplace clone */
+.market-hero{background:linear-gradient(115deg,#f2efff 0%,#f8f7fc 57%,#e9e4fb 100%);border:1px solid #ebe6fa}
+.market-hero:before{right:30px;top:-220px;border-color:#7655D91a;box-shadow:0 0 0 52px #7655D906,0 0 0 104px #7655D905}
+.market-hero-art{right:6%;width:420px}
+.hero-3d-avatar,.avatar-head,.avatar-body,.avatar-arm{display:none}
+.hero-asset-stack{position:absolute;inset:0}
+.asset-sheet{position:absolute;width:190px;height:220px;border-radius:18px;border:1px solid #ffffffd9;box-shadow:0 22px 45px #46347c20;display:flex;flex-direction:column;justify-content:space-between;padding:18px;background:#fff}
+.asset-sheet span,.asset-sheet small{font-size:9px;font-weight:900;letter-spacing:.13em;color:#8c879c}
+.asset-sheet b{font-size:64px;line-height:1;color:#7655D9;letter-spacing:-.09em}
+.sheet-back{left:30px;top:72px;transform:rotate(-13deg);background:#dcd3fa}
+.sheet-mid{left:135px;top:53px;transform:rotate(10deg);background:#292638}
+.sheet-mid span,.sheet-mid small{color:#c6bddf}
+.sheet-mid b{font-size:48px;color:#b7a4ff}
+.sheet-front{left:95px;top:112px;transform:rotate(-3deg);background:#fff}
+.sheet-front b{font-size:75px}
+.float-card-one{right:0;top:55px;transform:rotate(7deg)}
+.float-card-two{left:0;bottom:37px;transform:rotate(-8deg)}
+.market-quick-categories button{background:#7655D9}
+.market-quick-categories button:last-child{background:#272535;color:#fff}
+.market-section-head h2{letter-spacing:-.055em}
+.product-status-badge.new{background:#7655D9}
+.product-status-badge.hot{background:#262434}
+@media(max-width:720px){.market-hero-art{right:-160px;top:115px;opacity:.23}.asset-sheet{transform:scale(.8)}.sheet-back{left:25px}.sheet-mid{left:100px}.sheet-front{left:75px}}
