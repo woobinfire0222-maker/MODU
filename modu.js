@@ -146,7 +146,7 @@
     caption.className = "resource-uploader-caption";
     caption.textContent = "올린 사람";
     const label = document.createElement("span");
-    label.textContent = name || "TEND";
+    label.textContent = "TEND GROUP";
     row.append(caption,label);
     if (verified) {
       const mark = document.createElement("span");
