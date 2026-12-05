@@ -164,6 +164,7 @@
     badge.className = "product-status-badge" + (popular ? " hot" : "");
     badge.textContent = popular ? (index === 0 ? "POPULAR" : "PICK") : "NEW";
     thumb.append(badge);
+    thumb.dataset.action="details";thumb.dataset.resourceId=resource.id;thumb.tabIndex=0;thumb.setAttribute("role","button");
     if (resource.thumbnail_path && supabase) {
       supabase.storage.from("modu-resources").createSignedUrl(resource.thumbnail_path,300)
         .then(({data,error}) => {
@@ -182,7 +183,8 @@
     const brand = document.createElement("div");
     brand.className = "resource-brand";
     brand.textContent = "MODU RESOURCE";
-    const uploader = verifiedPublisher(resource.uploader_name || "TEND",resource.uploader_verified !== false);\n    const meta = document.createElement("div");
+    const uploader = verifiedPublisher(resource.uploader_name || "TEND",resource.uploader_verified !== false);
+    const meta = document.createElement("div");
     meta.className = "resource-meta";
     const category = document.createElement("span");
     category.className = "resource-category";
@@ -212,7 +214,8 @@
     download.dataset.action = "download";
     download.dataset.resourceId = resource.id;
     download.textContent = "다운로드 ↓";
-    actions.append(favorite,download);
+    const details=document.createElement("button");details.className="small-btn";details.type="button";details.dataset.action="details";details.dataset.resourceId=resource.id;details.textContent="상세 보기 ↗";
+    actions.append(details,favorite,download);
     body.append(brand,meta,title,price,summary,actions);
     card.append(thumb,body);
     return card;
@@ -248,7 +251,35 @@
       .sort((a,b) => Number(b.downloads_count || 0) - Number(a.downloads_count || 0)).slice(0,4);
     renderResourceList($("#popular-resources"),popular,"인기 자료를 모으는 중이에요.","다운로드가 쌓이면 이곳에 인기 자료가 표시됩니다.",true);
   }
-  function renderDetailImage() {\n    const image=$("#detail-image"),count=$("#detail-image-count");\n    if (!image || !detailImages.length) { if(image) image.removeAttribute("src"); if(count) count.textContent="이미지 없음"; return; }\n    const url=publicImageUrl(detailImages[detailImageIndex]);\n    image.src=url; image.alt=(detailResource?.title||"자료")+" 이미지 "+(detailImageIndex+1);\n    count.textContent=(detailImageIndex+1)+" / "+detailImages.length;\n    $("#detail-prev").disabled=detailImages.length<2; $("#detail-next").disabled=detailImages.length<2;\n  }\n  function openResourceDetail(resourceId) {\n    const resource=resources.find(item=>String(item.id)===String(resourceId));\n    if(!resource)return; detailResource=resource; detailImages=resourceImagePaths(resource); detailImageIndex=0;\n    setText("#detail-title",resource.title||"이름 없는 자료");\n    setText("#detail-summary",resource.summary||"");\n    setText("#detail-description",resource.description||"상세 설명이 등록되지 않았어요.");\n    setText("#detail-version","버전 "+(resource.version||"1.0.0")+" · 다운로드 "+Number(resource.downloads_count||0).toLocaleString("ko-KR"));\n    const meta=$("#detail-meta"); meta.replaceChildren(); const cat=document.createElement("span");cat.textContent=categoryName(resource.category);meta.append(cat);\n    const publisher=$("#detail-publisher");publisher.replaceChildren(verifiedPublisher(resource.uploader_name||"TEND",resource.uploader_verified!==false));\n    const modal=$("#resource-detail-modal");modal.hidden=false;document.body.classList.add("detail-open");renderDetailImage();$("#detail-download").onclick=()=>downloadResource(resource.id,$("#detail-download"));\n    $("#detail-close")?.focus();\n  }\n  function closeResourceDetail() { const modal=$("#resource-detail-modal");if(!modal)return;modal.hidden=true;document.body.classList.remove("detail-open");detailResource=null; }\n  function bindDetailEvents() {\n    $("[data-detail-close]").forEach(el=>el.addEventListener("click",closeResourceDetail));\n    $("#detail-prev")?.addEventListener("click",()=>{if(!detailImages.length)return;detailImageIndex=(detailImageIndex-1+detailImages.length)%detailImages.length;renderDetailImage()});\n    $("#detail-next")?.addEventListener("click",()=>{if(!detailImages.length)return;detailImageIndex=(detailImageIndex+1)%detailImages.length;renderDetailImage()});\n    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("#resource-detail-modal")&&!$("#resource-detail-modal").hidden)closeResourceDetail();if($("#resource-detail-modal")&&!$("#resource-detail-modal").hidden&&detailImages.length>1){if(event.key==="ArrowLeft")$("#detail-prev").click();if(event.key==="ArrowRight")$("#detail-next").click()}});\n    $("#detail-image")?.addEventListener("error",()=>{if($("#detail-image"))$("#detail-image").alt="이미지를 불러오지 못했어요."});\n  }\n  async function toggleFavorite(resourceId,button) {
+  function renderDetailImage() {
+    const image=$("#detail-image"),count=$("#detail-image-count");
+    if (!image || !detailImages.length) { if(image) image.removeAttribute("src"); if(count) count.textContent="이미지 없음"; return; }
+    const url=publicImageUrl(detailImages[detailImageIndex]);
+    image.src=url; image.alt=(detailResource?.title||"자료")+" 이미지 "+(detailImageIndex+1);
+    count.textContent=(detailImageIndex+1)+" / "+detailImages.length;
+    $("#detail-prev").disabled=detailImages.length<2; $("#detail-next").disabled=detailImages.length<2;
+  }
+  function openResourceDetail(resourceId) {
+    const resource=resources.find(item=>String(item.id)===String(resourceId));
+    if(!resource)return; detailResource=resource; detailImages=resourceImagePaths(resource); detailImageIndex=0;
+    setText("#detail-title",resource.title||"이름 없는 자료");
+    setText("#detail-summary",resource.summary||"");
+    setText("#detail-description",resource.description||"상세 설명이 등록되지 않았어요.");
+    setText("#detail-version","버전 "+(resource.version||"1.0.0")+" · 다운로드 "+Number(resource.downloads_count||0).toLocaleString("ko-KR"));
+    const meta=$("#detail-meta"); meta.replaceChildren(); const cat=document.createElement("span");cat.textContent=categoryName(resource.category);meta.append(cat);
+    const publisher=$("#detail-publisher");publisher.replaceChildren(verifiedPublisher(resource.uploader_name||"TEND",resource.uploader_verified!==false));
+    const modal=$("#resource-detail-modal");modal.hidden=false;document.body.classList.add("detail-open");renderDetailImage();$("#detail-download").onclick=()=>downloadResource(resource.id,$("#detail-download"));
+    $("#detail-close")?.focus();
+  }
+  function closeResourceDetail() { const modal=$("#resource-detail-modal");if(!modal)return;modal.hidden=true;document.body.classList.remove("detail-open");detailResource=null; }
+  function bindDetailEvents() {
+    $("[data-detail-close]").forEach(el=>el.addEventListener("click",closeResourceDetail));
+    $("#detail-prev")?.addEventListener("click",()=>{if(!detailImages.length)return;detailImageIndex=(detailImageIndex-1+detailImages.length)%detailImages.length;renderDetailImage()});
+    $("#detail-next")?.addEventListener("click",()=>{if(!detailImages.length)return;detailImageIndex=(detailImageIndex+1)%detailImages.length;renderDetailImage()});
+    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("#resource-detail-modal")&&!$("#resource-detail-modal").hidden)closeResourceDetail();if($("#resource-detail-modal")&&!$("#resource-detail-modal").hidden&&detailImages.length>1){if(event.key==="ArrowLeft")$("#detail-prev").click();if(event.key==="ArrowRight")$("#detail-next").click()}});
+    $("#detail-image")?.addEventListener("error",()=>{if($("#detail-image"))$("#detail-image").alt="이미지를 불러오지 못했어요."});
+  }
+  async function toggleFavorite(resourceId,button) {
     if (!currentUser) return redirectToLogin();
     const resource = resources.find(item => String(item.id) === String(resourceId));
     if (!resource || button.disabled) return;
@@ -478,7 +509,8 @@
     },{once:true});
   }
   function bindDashboardEvents() {
-    bindDetailEvents();\n    $("[data-view]").forEach(button => button.addEventListener("click",() => switchView(button.dataset.view)));
+    bindDetailEvents();
+    $("[data-view]").forEach(button => button.addEventListener("click",() => switchView(button.dataset.view)));
     $$("[data-go]").forEach(button => button.addEventListener("click",() => {
       if (button.dataset.pickCategory) {
         selectedCategory = button.dataset.pickCategory;
@@ -523,11 +555,12 @@
     });
   }
   function handleResourceAction(event) {
-    const button = event.target.closest("button[data-action]");
+    const button = event.target.closest("[data-action][data-resource-id]");
     if (!button) return;
     const id = button.dataset.resourceId;
     if (button.dataset.action === "favorite") toggleFavorite(id,button);
     if (button.dataset.action === "download") downloadResource(id,button);
+    if (button.dataset.action === "details") openResourceDetail(id);
   }
   async function init() {
     if (!supabase) {
