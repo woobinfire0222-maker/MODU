@@ -11,6 +11,8 @@
   const $$ = selector => Array.from(document.querySelectorAll(selector));
   const page = document.body.dataset.page;
   let currentUser = null;
+  let supportTickets = [];
+  let activeSupportTicket = null;
   let resources = [];
   let favorites = new Set();
   let downloads = [];
@@ -106,7 +108,7 @@
     }
   }
   function switchView(view) {
-    if (!["overview","resources","favorites","downloads","account"].includes(view)) return;
+    if (!["overview","resources","favorites","downloads","account","support"].includes(view)) return;
     selectedView = view;
     $$(".view").forEach(section => section.classList.toggle("active",section.id === "view-" + view));
     $$("[data-view]").forEach(button => button.classList.toggle("active",button.dataset.view === view));
@@ -116,6 +118,7 @@
     if (view === "resources") renderResources();
     if (view === "favorites") renderFavorites();
     if (view === "downloads") renderDownloads();
+    if (view === "support") loadSupportTickets();
   }
   function categoryName(category) {
     return ({system:"시스템",model:"모델",script:"스크립트",other:"기타"})[category] || "자료";
@@ -475,8 +478,72 @@ function renderResourceList(target,items,title,text,popular=false) {
       setText("#login-error","");
     },{once:true});
   }
+
+  function supportStatus(status) {
+    return ({open:"접수",waiting:"답변 대기",answered:"답변 완료",closed:"종료"})[status] || status;
+  }
+  async function loadSupportTickets() {
+    const host=$("#support-ticket-list");if(!host||!currentUser)return;
+    host.replaceChildren(makeEmpty("문의 내역을 불러오는 중…","잠시만 기다려 주세요."));
+    const {data,error}=await supabase.from("modu_support_tickets").select("id,subject,category,status,created_at,last_message_at").eq("user_id",currentUser.id).order("last_message_at",{ascending:false}).limit(100);
+    if(error){console.error("MODU support list:",error);host.replaceChildren(makeEmpty("문의 내역을 불러오지 못했어요.","잠시 후 다시 시도해 주세요."));return}
+    supportTickets=data||[];
+    if(!supportTickets.length){host.replaceChildren(makeEmpty("아직 문의 내역이 없어요.","궁금한 점이나 문제가 있다면 새 문의를 남겨 주세요."));return}
+    host.replaceChildren();
+    supportTickets.forEach(ticket=>{
+      const button=document.createElement("button");button.type="button";button.className="support-ticket-item"+(activeSupportTicket?.id===ticket.id?" active":"");
+      const copy=document.createElement("span");copy.className="support-ticket-copy";
+      const title=document.createElement("b");title.textContent=ticket.subject;
+      const meta=document.createElement("small");meta.textContent=({general:"일반",resource:"자료",download:"다운로드",account:"계정",report:"신고",other:"기타"}[ticket.category]||"기타")+" · "+new Date(ticket.last_message_at||ticket.created_at).toLocaleString("ko-KR");
+      copy.append(title,meta);
+      const status=document.createElement("span");status.className="support-status "+ticket.status;status.textContent=supportStatus(ticket.status);
+      button.append(copy,status);button.addEventListener("click",()=>openSupportTicket(ticket.id));host.append(button);
+    });
+  }
+  async function openSupportTicket(id) {
+    const ticket=supportTickets.find(item=>item.id===id);if(!ticket)return;activeSupportTicket=ticket;
+    $("#support-ticket-list .support-ticket-item").forEach(button=>button.classList.toggle("active",button.querySelector("b")?.textContent===ticket.subject));
+    $("#support-conversation").hidden=false;setText("#support-conversation-title",ticket.subject);setText("#support-conversation-status",supportStatus(ticket.status));
+    const host=$("#support-messages");host.replaceChildren(makeEmpty("대화를 불러오는 중…",""));
+    const {data,error}=await supabase.from("modu_support_messages").select("id,sender_role,sender_name,content,created_at").eq("ticket_id",id).order("created_at",{ascending:true});
+    if(error){host.replaceChildren(makeEmpty("대화를 불러오지 못했어요.","새로고침 후 다시 시도해 주세요."));return}
+    host.replaceChildren();
+    (data||[]).forEach(message=>{
+      const article=document.createElement("article");article.className="support-message "+(message.sender_role==="admin"?"admin":"user");
+      const author=document.createElement("b");author.textContent=message.sender_role==="admin"?"MODU 운영팀":message.sender_name;
+      const body=document.createElement("p");body.textContent=message.content;
+      const time=document.createElement("small");time.textContent=new Date(message.created_at).toLocaleString("ko-KR");
+      article.append(author,body,time);host.append(article);
+    });
+    host.scrollTop=host.scrollHeight;
+  }
+  async function createSupportTicket(event) {
+    event.preventDefault();const button=$("#support-create-button");button.disabled=true;button.textContent="접수 중…";
+    try{
+      const subject=$("#support-subject").value.trim(),content=$("#support-content").value.trim();
+      if(subject.length<2||content.length<5)throw new Error("제목과 문의 내용을 확인해 주세요.");
+      const {data:ticket,error}=await supabase.from("modu_support_tickets").insert({user_id:currentUser.id,discord_user_id:discordId(currentUser),user_name:displayName(currentUser),subject,category:$("#support-category").value}).select("id").single();
+      if(error)throw error;
+      const {error:messageError}=await supabase.from("modu_support_messages").insert({ticket_id:ticket.id,sender_id:currentUser.id,sender_role:"user",sender_name:displayName(currentUser),content});
+      if(messageError)throw messageError;
+      $("#support-create-form").reset();notify("문의가 접수됐어요.");await loadSupportTickets();await openSupportTicket(ticket.id);
+    }catch(error){console.error("MODU support create:",error);notify(error.message||"문의를 접수하지 못했어요.");}
+    finally{button.disabled=false;button.textContent="문의 접수";}
+  }
+  async function sendSupportReply(event) {
+    event.preventDefault();if(!activeSupportTicket)return;const input=$("#support-reply-content"),button=$("#support-reply-button"),content=input.value.trim();if(!content)return;
+    button.disabled=true;
+    const {error}=await supabase.from("modu_support_messages").insert({ticket_id:activeSupportTicket.id,sender_id:currentUser.id,sender_role:"user",sender_name:displayName(currentUser),content});
+    button.disabled=false;
+    if(error){console.error("MODU support reply:",error);notify("답변을 보내지 못했어요.");return}
+    input.value="";notify("메시지를 보냈어요.");await loadSupportTickets();await openSupportTicket(activeSupportTicket.id);
+  }
+
   function bindDashboardEvents() {
     bindDetailEvents();
+    $("#support-create-form")?.addEventListener("submit",createSupportTicket);
+    $("#support-reply-form")?.addEventListener("submit",sendSupportReply);
+    $("#support-refresh")?.addEventListener("click",loadSupportTickets);
     $$("[data-view]").forEach(button => button.addEventListener("click",() => switchView(button.dataset.view)));
     $$("[data-go]").forEach(button => button.addEventListener("click",() => {
       if (button.dataset.pickCategory) {
