@@ -284,7 +284,7 @@ function renderResourceList(target,items,title,text,popular=false) {
     const originalText = button.textContent;
     button.textContent = "준비 중…";
     try {
-      const {data,error} = await supabase.storage.from("modu-resources").createSignedUrl(resource.file_path,90);
+      const {data,error} = await supabase.storage.from("modu-resources").createSignedUrl(resource.file_path,90,{download:resource.original_file_name||true});
       if (error || !data?.signedUrl) throw error || new Error("Signed URL unavailable");
       const {error:logError} = await supabase.from("modu_downloads").insert({user_id:currentUser.id,resource_id:resource.id});
       if (logError) throw logError;
@@ -359,7 +359,7 @@ function renderResourceList(target,items,title,text,popular=false) {
     const {error:profileSyncError} = await supabase.from("modu_profiles").upsert(profile,{onConflict:"user_id"});
     if (profileSyncError) console.warn("MODU profile sync:",profileSyncError);
     const [resourceResult,favoriteResult,downloadResult] = await Promise.all([
-      supabase.from("modu_resources").select("id,slug,title,summary,description,category,version,file_path,thumbnail_path,image_paths,uploader_name,uploader_verified,file_size,downloads_count,created_at").eq("is_published",true).order("created_at",{ascending:false}),
+      supabase.from("modu_resources").select("id,slug,title,summary,description,category,version,file_path,original_file_name,thumbnail_path,image_paths,uploader_name,uploader_verified,file_size,downloads_count,created_at").eq("is_published",true).order("created_at",{ascending:false}),
       supabase.from("modu_favorites").select("resource_id").eq("user_id",currentUser.id),
       supabase.from("modu_downloads").select("id,resource_id,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(100)
     ]);
