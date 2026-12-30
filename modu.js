@@ -604,7 +604,15 @@ function renderResourceList(target,items,title,text,popular=false) {
     }
     const tendParams = new URLSearchParams(location.hash.slice(1));
     const tendAccess = tendParams.get("tend_access_token"), tendRefresh = tendParams.get("tend_refresh_token");
-    if (tendAccess && tendRefresh) { const {error}=await supabase.auth.setSession({access_token:tendAccess,refresh_token:tendRefresh}); if(error) throw error; history.replaceState(null,"",location.pathname+location.search); }
+    if (tendAccess && tendRefresh) {
+      const { error } = await supabase.auth.setSession({ access_token:tendAccess, refresh_token:tendRefresh });
+      if (error) throw error;
+      history.replaceState(null,"",location.pathname+location.search);
+      if (page === "login") {
+        location.replace(basePath() + "dashboard.html");
+        return;
+      }
+    }
     if (page === "login") {
       const {data:{session},error} = await supabase.auth.getSession();
       if (error) console.warn("MODU session:",error);
