@@ -7,6 +7,11 @@
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
       })
     : null;
+  const tendSupabase = supabaseLib && config.supabaseUrl && config.supabaseKey
+    ? supabaseLib.createClient(config.supabaseUrl, config.supabaseKey, {
+        auth: { storageKey: "tend-group-account-auth", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+      })
+    : null;
   const $ = selector => document.querySelector(selector);
   const $$ = selector => Array.from(document.querySelectorAll(selector));
   const page = document.body.dataset.page;
@@ -596,6 +601,15 @@ function renderResourceList(target,items,title,text,popular=false) {
     if (button.dataset.action === "download") downloadResource(id,button);
     if (button.dataset.action === "details") openResourceDetail(id);
   }
+  async function syncTendAccount() {
+    if (!tendSupabase) return;
+    const {data:{session},error} = await tendSupabase.auth.getSession();
+    if (error) console.warn("MODU TEND GROUP session:",error);
+    const label = $("#tend-account-label");
+    const button = $("#tend-account-logout");
+    if (label) label.textContent = session?.user ? "TEND GROUP 계정 연결됨" : "TEND GROUP 계정 미연결";
+    if (button) button.hidden = !session?.user;
+  }
   async function init() {
     if (!supabase) {
       if (page === "login") setText("#login-error","Supabase 설정을 불러오지 못했어요.");
@@ -605,13 +619,9 @@ function renderResourceList(target,items,title,text,popular=false) {
     const tendParams = new URLSearchParams(location.hash.slice(1));
     const tendAccess = tendParams.get("tend_access_token"), tendRefresh = tendParams.get("tend_refresh_token");
     if (tendAccess && tendRefresh) {
-      const { error } = await supabase.auth.setSession({ access_token:tendAccess, refresh_token:tendRefresh });
+      const { error } = await tendSupabase.auth.setSession({ access_token:tendAccess, refresh_token:tendRefresh });
       if (error) throw error;
       history.replaceState(null,"",location.pathname+location.search);
-      if (page === "login") {
-        location.replace(basePath() + "dashboard.html");
-        return;
-      }
     }
     if (page === "login") {
       const {data:{session},error} = await supabase.auth.getSession();
@@ -621,6 +631,15 @@ function renderResourceList(target,items,title,text,popular=false) {
       return;
     }
     if (page === "dashboard") {
+      await syncTendAccount();
+      $("#tend-account-logout")?.addEventListener("click", async event => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        const {error} = await tendSupabase.auth.signOut({scope:"local"});
+        button.disabled = false;
+        if (error) notify("TEND GROUP 계정 로그아웃에 실패했어요.");
+        else { await syncTendAccount(); notify("TEND GROUP 계정에서 로그아웃했어요."); }
+      });
       bindDashboardEvents();
       try {
         await loadDashboard();
