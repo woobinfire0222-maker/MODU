@@ -410,7 +410,7 @@ function renderResourceList(target,items,title,text,popular=false) {
       button.disabled = true;
       button.textContent = "로그아웃 중…";
     }
-    const {error} = await supabase.auth.signOut();
+    const {error} = await supabase.auth.signOut({scope:"local"});
     if (error) {
       console.error("MODU sign-out failed:",error);
       if (button) {
@@ -457,7 +457,7 @@ function renderResourceList(target,items,title,text,popular=false) {
         button.disabled = true;
         button.textContent = "계정 변경 중…";
       }
-      const {error} = await supabase.auth.signOut();
+      const {error} = await supabase.auth.signOut({scope:"local"});
       if (error) {
         console.error(error);
         if (button) {
