@@ -638,6 +638,12 @@ function renderResourceList(target,items,title,text,popular=false) {
       }
     }
     if (page === "login") {
+      const {data:{session:tendLoginSession},error:tendLoginError} = await tendSupabase.auth.getSession();
+      if (tendLoginError) console.warn("MODU TEND login session:",tendLoginError);
+      if (tendLoginSession?.user) {
+        location.replace(basePath() + "dashboard.html");
+        return;
+      }
       await syncTendAccount();
       $("#tend-account-logout")?.addEventListener("click", async event => {
         const button = event.currentTarget;
