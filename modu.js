@@ -12,6 +12,8 @@
         auth: { storageKey: "tend-group-account-auth", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
       })
     : null;
+  let dataClient = supabase;
+  let activeAuthType = "discord";
   const $ = selector => document.querySelector(selector);
   const $$ = selector => Array.from(document.querySelectorAll(selector));
   const page = document.body.dataset.page;
@@ -145,7 +147,7 @@
   }
   function publicImageUrl(path) {
     if (!path || !supabase) return "";
-    return supabase.storage.from("modu-resources").getPublicUrl(path).data?.publicUrl || "";
+    return dataClient.storage.from("modu-resources").getPublicUrl(path).data?.publicUrl || "";
   }
   function verifiedPublisher(name="TEND", verified=true) {
     const row = document.createElement("div");
@@ -258,12 +260,12 @@ function renderResourceList(target,items,title,text,popular=false) {
     const wasSaved = favorites.has(resource.id);
     try {
       if (wasSaved) {
-        const {error} = await supabase.from("modu_favorites").delete().eq("user_id",currentUser.id).eq("resource_id",resource.id);
+        const {error} = await dataClient.from("modu_favorites").delete().eq("user_id",currentUser.id).eq("resource_id",resource.id);
         if (error) throw error;
         favorites.delete(resource.id);
         notify("저장 목록에서 삭제했어요.");
       } else {
-        const {error} = await supabase.from("modu_favorites").insert({user_id:currentUser.id,resource_id:resource.id});
+        const {error} = await dataClient.from("modu_favorites").insert({user_id:currentUser.id,resource_id:resource.id});
         if (error) throw error;
         favorites.add(resource.id);
         notify("자료를 저장했어요.");
@@ -289,9 +291,9 @@ function renderResourceList(target,items,title,text,popular=false) {
     const originalText = button.textContent;
     button.textContent = "준비 중…";
     try {
-      const {data,error} = await supabase.storage.from("modu-resources").createSignedUrl(resource.file_path,90,{download:resource.original_file_name||true});
+      const {data,error} = await dataClient.storage.from("modu-resources").createSignedUrl(resource.file_path,90,{download:resource.original_file_name||true});
       if (error || !data?.signedUrl) throw error || new Error("Signed URL unavailable");
-      const {error:logError} = await supabase.from("modu_downloads").insert({user_id:currentUser.id,resource_id:resource.id});
+      const {error:logError} = await dataClient.from("modu_downloads").insert({user_id:currentUser.id,resource_id:resource.id});
       if (logError) throw logError;
       resource.downloads_count = Number(resource.downloads_count || 0) + 1;
       setText("#detail-version","버전 "+(resource.version||"1.0.0")+" · 다운로드 "+resource.downloads_count.toLocaleString("ko-KR"));
@@ -331,8 +333,13 @@ function renderResourceList(target,items,title,text,popular=false) {
     });
   }
   async function loadDashboard() {
-    const {data:{session},error:sessionError} = await supabase.auth.getSession();
-    if (sessionError) throw sessionError;
+    const {data:{session: tendSession},error:tendSessionError} = await tendSupabase.auth.getSession();
+    if (tendSessionError) console.warn("MODU TEND session:",tendSessionError);
+    const {data:{session: discordSession},error:discordSessionError} = await supabase.auth.getSession();
+    if (discordSessionError) throw discordSessionError;
+    const session = tendSession?.user ? tendSession : discordSession;
+    activeAuthType = tendSession?.user ? "tend" : "discord";
+    dataClient = activeAuthType === "tend" ? tendSupabase : supabase;
     if (!session?.user) {
       redirectToLogin();
       return false;
@@ -349,7 +356,7 @@ function renderResourceList(target,items,title,text,popular=false) {
         navLinks.append(adminLink);
       }
     }
-    const {data:savedProfile,error:profileReadError} = await supabase.from("modu_profiles")
+    const {data:savedProfile,error:profileReadError} = await dataClient.from("modu_profiles")
       .select("display_name").eq("user_id",currentUser.id).maybeSingle();
     if (profileReadError) console.warn("MODU profile read:",profileReadError);
     const name = savedProfile?.display_name || displayName(currentUser);
@@ -361,12 +368,12 @@ function renderResourceList(target,items,title,text,popular=false) {
     setImage($("#top-avatar"),$("#top-avatar-fallback"),avatar,name);
     setImage($("#account-avatar"),$("#account-avatar-fallback"),avatar,name);
     const profile = {user_id:currentUser.id,discord_user_id:discordId(currentUser),display_name:name,avatar_url:avatar || null,updated_at:new Date().toISOString()};
-    const {error:profileSyncError} = await supabase.from("modu_profiles").upsert(profile,{onConflict:"user_id"});
+    const {error:profileSyncError} = await dataClient.from("modu_profiles").upsert(profile,{onConflict:"user_id"});
     if (profileSyncError) console.warn("MODU profile sync:",profileSyncError);
     const [resourceResult,favoriteResult,downloadResult] = await Promise.all([
-      supabase.from("modu_resources").select("id,slug,title,summary,description,category,version,file_path,original_file_name,thumbnail_path,image_paths,uploader_name,uploader_verified,file_size,downloads_count,created_at").eq("is_published",true).order("created_at",{ascending:false}),
-      supabase.from("modu_favorites").select("resource_id").eq("user_id",currentUser.id),
-      supabase.from("modu_downloads").select("id,resource_id,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(100)
+      dataClient.from("modu_resources").select("id,slug,title,summary,description,category,version,file_path,original_file_name,thumbnail_path,image_paths,uploader_name,uploader_verified,file_size,downloads_count,created_at").eq("is_published",true).order("created_at",{ascending:false}),
+      dataClient.from("modu_favorites").select("resource_id").eq("user_id",currentUser.id),
+      dataClient.from("modu_downloads").select("id,resource_id,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(100)
     ]);
     if (resourceResult.error) throw resourceResult.error;
     if (favoriteResult.error) console.warn("MODU favorites:",favoriteResult.error);
@@ -393,7 +400,7 @@ function renderResourceList(target,items,title,text,popular=false) {
     const button = event.submitter || event.currentTarget.querySelector('button[type="submit"]');
     if (button) button.disabled = true;
     try {
-      const {error} = await supabase.from("modu_profiles").upsert({
+      const {error} = await dataClient.from("modu_profiles").upsert({
         user_id:currentUser.id,discord_user_id:discordId(currentUser),display_name:value,
         avatar_url:avatarUrl(currentUser) || null,updated_at:new Date().toISOString()
       },{onConflict:"user_id"});
@@ -415,7 +422,7 @@ function renderResourceList(target,items,title,text,popular=false) {
       button.disabled = true;
       button.textContent = "로그아웃 중…";
     }
-    const {error} = await supabase.auth.signOut({scope:"local"});
+    const {error} = await dataClient.auth.signOut({scope:"local"});
     if (error) {
       console.error("MODU sign-out failed:",error);
       if (button) {
@@ -490,7 +497,7 @@ function renderResourceList(target,items,title,text,popular=false) {
   async function loadSupportTickets() {
     const host=$("#support-ticket-list");if(!host||!currentUser)return;
     host.replaceChildren(makeEmpty("문의 내역을 불러오는 중…","잠시만 기다려 주세요."));
-    const {data,error}=await supabase.from("modu_support_tickets").select("id,subject,category,status,created_at,last_message_at").eq("user_id",currentUser.id).order("last_message_at",{ascending:false}).limit(100);
+    const {data,error}=await dataClient.from("modu_support_tickets").select("id,subject,category,status,created_at,last_message_at").eq("user_id",currentUser.id).order("last_message_at",{ascending:false}).limit(100);
     if(error){console.error("MODU support list:",error);host.replaceChildren(makeEmpty("문의 내역을 불러오지 못했어요.","잠시 후 다시 시도해 주세요."));return}
     supportTickets=data||[];
     if(!supportTickets.length){host.replaceChildren(makeEmpty("아직 문의 내역이 없어요.","궁금한 점이나 문제가 있다면 새 문의를 남겨 주세요."));return}
@@ -510,7 +517,7 @@ function renderResourceList(target,items,title,text,popular=false) {
     $("#support-ticket-list .support-ticket-item").forEach(button=>button.classList.toggle("active",button.querySelector("b")?.textContent===ticket.subject));
     $("#support-conversation").hidden=false;setText("#support-conversation-title",ticket.subject);setText("#support-conversation-status",supportStatus(ticket.status));
     const host=$("#support-messages");host.replaceChildren(makeEmpty("대화를 불러오는 중…",""));
-    const {data,error}=await supabase.from("modu_support_messages").select("id,sender_role,sender_name,content,created_at").eq("ticket_id",id).order("created_at",{ascending:true});
+    const {data,error}=await dataClient.from("modu_support_messages").select("id,sender_role,sender_name,content,created_at").eq("ticket_id",id).order("created_at",{ascending:true});
     if(error){host.replaceChildren(makeEmpty("대화를 불러오지 못했어요.","새로고침 후 다시 시도해 주세요."));return}
     host.replaceChildren();
     (data||[]).forEach(message=>{
@@ -527,9 +534,9 @@ function renderResourceList(target,items,title,text,popular=false) {
     try{
       const subject=$("#support-subject").value.trim(),content=$("#support-content").value.trim();
       if(subject.length<2||content.length<5)throw new Error("제목과 문의 내용을 확인해 주세요.");
-      const {data:ticket,error}=await supabase.from("modu_support_tickets").insert({user_id:currentUser.id,discord_user_id:discordId(currentUser),user_name:displayName(currentUser),subject,category:$("#support-category").value}).select("id").single();
+      const {data:ticket,error}=await dataClient.from("modu_support_tickets").insert({user_id:currentUser.id,discord_user_id:discordId(currentUser),user_name:displayName(currentUser),subject,category:$("#support-category").value}).select("id").single();
       if(error)throw error;
-      const {error:messageError}=await supabase.from("modu_support_messages").insert({ticket_id:ticket.id,sender_id:currentUser.id,sender_role:"user",sender_name:displayName(currentUser),content});
+      const {error:messageError}=await dataClient.from("modu_support_messages").insert({ticket_id:ticket.id,sender_id:currentUser.id,sender_role:"user",sender_name:displayName(currentUser),content});
       if(messageError)throw messageError;
       $("#support-create-form").reset();notify("문의가 접수됐어요.");await loadSupportTickets();await openSupportTicket(ticket.id);
     }catch(error){console.error("MODU support create:",error);notify(error.message||"문의를 접수하지 못했어요.");}
@@ -538,7 +545,7 @@ function renderResourceList(target,items,title,text,popular=false) {
   async function sendSupportReply(event) {
     event.preventDefault();if(!activeSupportTicket)return;const input=$("#support-reply-content"),button=$("#support-reply-button"),content=input.value.trim();if(!content)return;
     button.disabled=true;
-    const {error}=await supabase.from("modu_support_messages").insert({ticket_id:activeSupportTicket.id,sender_id:currentUser.id,sender_role:"user",sender_name:displayName(currentUser),content});
+    const {error}=await dataClient.from("modu_support_messages").insert({ticket_id:activeSupportTicket.id,sender_id:currentUser.id,sender_role:"user",sender_name:displayName(currentUser),content});
     button.disabled=false;
     if(error){console.error("MODU support reply:",error);notify("답변을 보내지 못했어요.");return}
     input.value="";notify("메시지를 보냈어요.");await loadSupportTickets();await openSupportTicket(activeSupportTicket.id);
@@ -665,8 +672,11 @@ function renderResourceList(target,items,title,text,popular=false) {
         if (target) target.replaceChildren(makeEmpty("자료를 불러오지 못했어요.","페이지를 새로고침하거나 잠시 후 다시 시도해 주세요."));
         notify("대시보드를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
       }
-      supabase.auth.onAuthStateChange((event,session) => {
-        if (event === "SIGNED_OUT" || !session?.user) redirectToLogin();
+      supabase.auth.onAuthStateChange(() => {
+        if (activeAuthType === "discord") loadDashboard().catch(error => console.error(error));
+      });
+      tendSupabase.auth.onAuthStateChange(() => {
+        loadDashboard().catch(error => console.error("MODU TEND auth refresh:",error));
       });
     }
   }
