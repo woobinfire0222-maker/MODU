@@ -619,9 +619,16 @@ function renderResourceList(target,items,title,text,popular=false) {
     const tendParams = new URLSearchParams(location.hash.slice(1));
     const tendAccess = tendParams.get("tend_access_token"), tendRefresh = tendParams.get("tend_refresh_token");
     if (tendAccess && tendRefresh) {
-      const { error } = await tendSupabase.auth.setSession({ access_token:tendAccess, refresh_token:tendRefresh });
-      if (error) throw error;
-      history.replaceState(null,"",location.pathname+location.search);
+      try {
+        const { error } = await tendSupabase.auth.setSession({ access_token:tendAccess, refresh_token:tendRefresh });
+        if (error) throw error;
+        const { data: verified, error: verifyError } = await tendSupabase.auth.getUser();
+        if (verifyError || !verified?.user) throw verifyError || new Error("TEND GROUP 계정 세션을 확인하지 못했어요.");
+        history.replaceState(null,"",location.pathname+location.search);
+      } catch (error) {
+        console.error("MODU TEND GROUP handoff failed:",error);
+        setText("#login-error","TEND GROUP 계정 연결에 실패했어요. TEND GROUP 계정으로 다시 로그인해 주세요.");
+      }
     }
     if (page === "login") {
       await syncTendAccount();
