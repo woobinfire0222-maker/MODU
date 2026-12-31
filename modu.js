@@ -624,8 +624,17 @@ function renderResourceList(target,items,title,text,popular=false) {
       history.replaceState(null,"",location.pathname+location.search);
     }
     if (page === "login") {
+      await syncTendAccount();
+      $("#tend-account-logout")?.addEventListener("click", async event => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        const {error} = await tendSupabase.auth.signOut({scope:"local"});
+        button.disabled = false;
+        if (error) setText("#login-error","TEND GROUP 계정 로그아웃에 실패했어요.");
+        else await syncTendAccount();
+      });
       const {data:{session},error} = await supabase.auth.getSession();
-      if (error) console.warn("MODU session:",error);
+      if (error) console.warn("MODU Discord session:",error);
       if (session?.user) showAccountConfirmation(session.user);
       $("#discord-login")?.addEventListener("click",signIn);
       return;
